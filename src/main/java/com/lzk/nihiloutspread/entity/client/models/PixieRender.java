@@ -5,6 +5,7 @@ import com.lzk.nihiloutspread.entity.PixieEntity;
 
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 
 public class PixieRender extends MobRenderer<PixieEntity, PixieModel<PixieEntity>> {
@@ -22,7 +23,7 @@ public class PixieRender extends MobRenderer<PixieEntity, PixieModel<PixieEntity
     }
 
     @Override
-    protected float getShadowRadius(PixieEntity entity) {
-        return super.getShadowRadius(entity);
+    protected int getBlockLightLevel(PixieEntity entity, BlockPos pos) {
+        return 15;
     }
 }

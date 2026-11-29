@@ -16,6 +16,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.RenderType;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 
 public class PixieModel<T extends LivingEntity> extends HierarchicalModel<T> {
@@ -23,11 +24,21 @@ public class PixieModel<T extends LivingEntity> extends HierarchicalModel<T> {
 			ResourceLocation.fromNamespaceAndPath(NihilOutspread.MODID, "pixie"), "main");
 	private final ModelPart root;
 	private final ModelPart body;
+	private final ModelPart wings;
+	private final ModelPart left_upper_wing;
+	private final ModelPart right_upper_wing;
+	private final ModelPart left_lower_wing;
+	private final ModelPart right_lower_wing;
 
 	public PixieModel(ModelPart root) {
 		super(RenderType::entityCutout);
 		this.root = root.getChild("root");
 		this.body = this.root.getChild("body");
+		this.wings = this.root.getChild("wings");
+		this.left_upper_wing = this.wings.getChild("left_upper_wing");
+		this.right_upper_wing = this.wings.getChild("right_upper_wing");
+		this.left_lower_wing = this.wings.getChild("left_lower_wing");
+		this.right_lower_wing = this.wings.getChild("right_lower_wing");
 	}
 
 	@SuppressWarnings("unused")
@@ -36,22 +47,65 @@ public class PixieModel<T extends LivingEntity> extends HierarchicalModel<T> {
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
 		PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create(),
-				PartPose.offset(0.0F, 23.0F, 0.0F));
+				PartPose.offset(0.0F, 22.0F, 0.0F));
 
 		PartDefinition body = root.addOrReplaceChild("body",
 				CubeListBuilder.create().texOffs(0, 0)
-						.addBox(-2.0F, -2.0F, -2.0F, 4.0F, 4.0F, 4.0F, new CubeDeformation(0.0F))
-						.texOffs(0, 8)
-						.addBox(-2.0F, -2.0F, -2.0F, 4.0F, 4.0F, 4.0F, new CubeDeformation(-4.25F)),
-				PartPose.offset(0.0F, -2.0F, 0.0F));
+						.addBox(-2.0F, -4.0F, -2.0F, 4.0F, 4.0F, 4.0F, new CubeDeformation(0.0F))
+						.texOffs(16, 0).addBox(-2.0F, -4.0F, -2.0F, 4.0F, 4.0F, 4.0F, new CubeDeformation(-4.25F)),
+				PartPose.offset(0.0F, 0.0F, 0.0F));
 
-		return LayerDefinition.create(meshdefinition, 16, 16);
+		PartDefinition wings = root.addOrReplaceChild("wings", CubeListBuilder.create(),
+				PartPose.offset(0.0F, -2.0F, 2.0F));
+
+		PartDefinition left_upper_wing = wings.addOrReplaceChild("left_upper_wing",
+				CubeListBuilder.create().texOffs(1, 12).mirror()
+						.addBox(0.0F, -6.0F, 0.0F, 0.0F, 6.0F, 8.0F, new CubeDeformation(
+								0.025F))
+						.mirror(false),
+				PartPose.offset(2.0F, -1.0F, 0.5F));
+
+		PartDefinition right_upper_wing = wings.addOrReplaceChild("right_upper_wing", CubeListBuilder.create()
+				.texOffs(1, 12).addBox(0.0F, -6.0F, 0.0F, 0.0F, 6.0F, 8.0F, new CubeDeformation(
+						0.025F)),
+				PartPose.offset(-2.0F, -1.0F, 0.5F));
+
+		PartDefinition left_lower_wing = wings.addOrReplaceChild("left_lower_wing",
+				CubeListBuilder.create().texOffs(18, 20).mirror()
+						.addBox(0.0F, 0.0F, 0.0F, 0.0F, 5.0F, 7.0F, new CubeDeformation(
+								0.025F))
+						.mirror(false),
+				PartPose.offset(2.0F, 1.0F, 0.5F));
+
+		PartDefinition right_lower_wing = wings.addOrReplaceChild("right_lower_wing", CubeListBuilder.create()
+				.texOffs(18, 20).addBox(0.0F, 0.0F, 0.0F, 0.0F, 5.0F, 7.0F, new CubeDeformation(
+						0.025F)),
+				PartPose.offset(-2.0F, 1.0F, 0.5F));
+
+		return LayerDefinition.create(meshdefinition, 32, 32);
 	}
 
 	@Override
-	public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw,
-			float headPitch) {
+	public void setupAnim(T entity, float limbSwing, float limbSwingAmount,
+			float ageInTicks, float netHeadYaw, float headPitch) {
 		this.root.getAllParts().forEach(ModelPart::resetPose);
+
+		final float maxAngleRad = 67.5F * Mth.DEG_TO_RAD;
+		final float flapSpeed = 0.6F;
+		final float lowerDelay = 0.8F;
+
+		float phase = ageInTicks * flapSpeed;
+
+		float waveUpper = (Mth.sin(phase) + 1.0F) * 0.5F;
+		float waveLower = (Mth.sin(phase - lowerDelay) + 1.0F) * 0.5F;
+
+		float upperAngle = maxAngleRad * waveUpper;
+		float lowerAngle = maxAngleRad * waveLower;
+
+		this.left_upper_wing.yRot = upperAngle;
+		this.right_upper_wing.yRot = -upperAngle;
+		this.left_lower_wing.yRot = lowerAngle;
+		this.right_lower_wing.yRot = -lowerAngle;
 	}
 
 	@Override
