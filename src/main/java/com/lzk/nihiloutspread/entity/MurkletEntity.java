@@ -78,7 +78,8 @@ public class MurkletEntity extends PathfinderMob {
             }
 
             if (state == HIDE_STATE_BITING) {
-                this.biteState.startIfStopped(this.tickCount);
+                int progress = this.getBiteTimer();
+                this.biteState.startIfStopped(this.tickCount - progress);
             } else {
                 this.biteState.stop();
             }
@@ -89,8 +90,8 @@ public class MurkletEntity extends PathfinderMob {
     private int hideCooldown;
     private int randomTimer;
     private int searchTimer;
-    private int biteTimer;
     private int waitTimer;
+    private int biteCooldown;
     private long lastTimeEaten;
 
     private static final EntityDataAccessor<Integer> DATA_HIDE_STATE = SynchedEntityData.defineId(
@@ -99,11 +100,31 @@ public class MurkletEntity extends PathfinderMob {
     private static final EntityDataAccessor<Optional<GlobalPos>> DATA_HIDE_TARGET = SynchedEntityData.defineId(
             MurkletEntity.class, EntityDataSerializers.OPTIONAL_GLOBAL_POS);
 
+    private static final EntityDataAccessor<Integer> DATA_BITE_TIMER = SynchedEntityData.defineId(MurkletEntity.class,
+            EntityDataSerializers.INT);
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_HIDE_STATE, HIDE_STATE_NONE);
         builder.define(DATA_HIDE_TARGET, Optional.empty());
+        builder.define(DATA_BITE_TIMER, 0);
+    }
+
+    public int getBiteTimer() {
+        return this.entityData.get(DATA_BITE_TIMER);
+    }
+
+    public void setBiteTimer(int time) {
+        this.entityData.set(DATA_BITE_TIMER, time);
+    }
+
+    public int getBiteCooldown() {
+        return this.biteCooldown;
+    }
+
+    public void setBiteCooldown(int cooldown) {
+        this.biteCooldown = cooldown;
     }
 
     public int getHideState() {
@@ -152,14 +173,6 @@ public class MurkletEntity extends PathfinderMob {
 
     public void setSearchTimer(int timer) {
         this.searchTimer = timer;
-    }
-
-    public int getBiteTimer() {
-        return this.biteTimer;
-    }
-
-    public void setBiteTimer(int time) {
-        this.biteTimer = time;
     }
 
     public int getWaitTimer() {
@@ -279,6 +292,7 @@ public class MurkletEntity extends PathfinderMob {
         tag.putInt("m_RandomTimer", this.getRandomTimer());
         tag.putInt("m_SearchTimer", this.getSearchTimer());
         tag.putInt("m_BiteTimer", this.getBiteTimer());
+        tag.putInt("m_BiteCooldown", this.getBiteCooldown());
         tag.putInt("m_WaitTimer", this.getWaitTimer());
         tag.putLong("m_LastTimeEaten", this.getLastTimeEaten());
         GlobalPos target = this.getHideTarget();
@@ -305,6 +319,7 @@ public class MurkletEntity extends PathfinderMob {
         this.setRandomTimer(tag.getInt("m_RandomTimer"));
         this.setSearchTimer(tag.getInt("m_SearchTimer"));
         this.setBiteTimer(tag.getInt("m_BiteTimer"));
+        this.setBiteCooldown(tag.getInt("m_BiteCooldown"));
         this.setWaitTimer(tag.getInt("m_WaitTimer"));
         this.setLastTimeEaten(tag.contains("m_LastTimeEaten", Tag.TAG_LONG)
                 ? tag.getLong("m_LastTimeEaten")

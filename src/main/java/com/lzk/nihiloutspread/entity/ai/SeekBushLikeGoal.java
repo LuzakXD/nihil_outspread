@@ -20,9 +20,6 @@ public class SeekBushLikeGoal extends Goal {
     private BlockPos targetPos;
     private MurkletEntity targetMurklet;
     private Vec3 hoverOffset = Vec3.ZERO;
-    private int chewTimer;
-    private int travelTimer;
-    private int cooldown;
 
     public SeekBushLikeGoal(PixieEntity mob) {
         this.mob = mob;
@@ -31,10 +28,6 @@ public class SeekBushLikeGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (this.cooldown > 0) {
-            this.cooldown--;
-            return false;
-        }
         if (hasVisibleMurkletNearby()) {
             return false;
         }
@@ -46,8 +39,8 @@ public class SeekBushLikeGoal extends Goal {
 
     @Override
     public void start() {
-        this.chewTimer = 0;
-        this.travelTimer = 0;
+        this.mob.setChewTimer(0);
+        this.mob.setTravelTimer(0);
         this.hoverOffset = Vec3.ZERO;
         moveToTarget();
     }
@@ -55,7 +48,7 @@ public class SeekBushLikeGoal extends Goal {
     private void moveToTarget() {
         this.mob.getNavigation().moveTo(
                 this.targetPos.getX() + 0.5,
-                this.targetPos.getY() + 0.15,
+                this.targetPos.getY() + 0.05,
                 this.targetPos.getZ() + 0.5,
                 1.0);
     }
@@ -71,6 +64,10 @@ public class SeekBushLikeGoal extends Goal {
 
     @Override
     public void tick() {
+        if (this.mob.getCooldown() > 0) {
+            return;
+        }
+
         if (this.targetPos == null) {
             return;
         }
@@ -79,13 +76,13 @@ public class SeekBushLikeGoal extends Goal {
                 || (this.targetMurklet.getHideState() != MurkletEntity.HIDE_STATE_HIDDEN
                         && this.targetMurklet.getHideState() != MurkletEntity.HIDE_STATE_PEEKING)))
                 || hasVisibleMurkletNearby()) {
-            this.cooldown = 60;
+            this.mob.setCooldown(60);
             this.stop();
             return;
         }
 
         double baseX = this.targetPos.getX() + 0.5;
-        double baseY = this.targetPos.getY() + 0.15;
+        double baseY = this.targetPos.getY() + 0.05;
         double baseZ = this.targetPos.getZ() + 0.5;
 
         this.mob.getLookControl().setLookAt(baseX, baseY, baseZ);
@@ -109,16 +106,16 @@ public class SeekBushLikeGoal extends Goal {
                     0.85D);
 
             if (distSqr < 0.64) {
-                this.chewTimer++;
-                if (this.chewTimer >= CHEW_TICKS) {
-                    this.cooldown = 200;
+                this.mob.setChewTimer(this.mob.getChewTimer() + 1);
+                if (this.mob.getChewTimer() >= CHEW_TICKS) {
+                    this.mob.setCooldown(200);
                     this.stop();
                 }
             }
         } else {
-            this.travelTimer++;
-            if (this.travelTimer > 120) {
-                this.cooldown = 60;
+            this.mob.setTravelTimer(this.mob.getTravelTimer() + 1);
+            if (this.mob.getTravelTimer() > 120) {
+                this.mob.setCooldown(60);
                 this.stop();
                 return;
             }
@@ -130,8 +127,8 @@ public class SeekBushLikeGoal extends Goal {
 
     @Override
     public void stop() {
-        this.chewTimer = 0;
-        this.travelTimer = 0;
+        this.mob.setChewTimer(0);
+        this.mob.setTravelTimer(0);
         this.targetPos = null;
         this.targetMurklet = null;
         this.hoverOffset = Vec3.ZERO;
@@ -140,7 +137,7 @@ public class SeekBushLikeGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
-        return this.targetPos != null && this.cooldown == 0;
+        return this.targetPos != null && this.mob.getCooldown() == 0;
     }
 
     private boolean findBushLikeTarget() {

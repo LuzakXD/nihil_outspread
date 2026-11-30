@@ -14,13 +14,12 @@ public class BitePixieGoal extends Goal {
     private static final double CLOSE_RADIUS = 0.45D;
     private static final double CANCEL_RADIUS = 1.2D;
     private static final int BITE_TICKS = 15;
-    private static final int BITE_HIT_TICK = 8;
+    private static final int BITE_HIT_TICK = 4;
     private static final int COOLDOWN_TICKS = 300;
 
     private final MurkletEntity mob;
     private PixieEntity target;
     private int timer;
-    private int biteCooldown;
     private boolean hasBitten;
 
     public BitePixieGoal(MurkletEntity mob) {
@@ -30,10 +29,6 @@ public class BitePixieGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (this.biteCooldown > 0) {
-            this.biteCooldown--;
-            return false;
-        }
 
         int state = this.mob.getHideState();
         if (state != MurkletEntity.HIDE_STATE_HIDDEN
@@ -56,6 +51,12 @@ public class BitePixieGoal extends Goal {
 
     @Override
     public void tick() {
+
+        if (this.mob.getBiteCooldown() > 0) {
+            this.mob.setBiteCooldown(this.mob.getBiteCooldown() - 1);
+            return;
+        }
+
         boolean isBiting = this.mob.getHideState() == MurkletEntity.HIDE_STATE_BITING;
 
         if (!isBiting) {
@@ -90,7 +91,7 @@ public class BitePixieGoal extends Goal {
         }
 
         if (biteProgress >= BITE_TICKS) {
-            this.biteCooldown = COOLDOWN_TICKS;
+            this.mob.setBiteCooldown(COOLDOWN_TICKS);
             this.mob.setHideState(MurkletEntity.HIDE_STATE_HIDDEN);
             this.mob.setBiteTimer(0);
             this.stop();

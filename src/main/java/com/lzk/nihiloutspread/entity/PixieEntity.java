@@ -3,6 +3,10 @@ package com.lzk.nihiloutspread.entity;
 import com.lzk.nihiloutspread.entity.ai.SeekBushLikeGoal;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.PathfinderMob;
@@ -26,9 +30,68 @@ import net.minecraft.world.phys.Vec3;
 
 public class PixieEntity extends PathfinderMob {
 
-    // TODO: add NBT data for stuff on "SeekBushLikeGoal"
-    // (they arent NBT for now cuz im testing stuff, and im too lazy to add NBT rn
-    // (its hard to work on that mod while im at my job))
+    private int chewTimer;
+    private int travelTimer;
+
+    public float clientCooldownTilt = 0.0F;
+
+    public int getChewTimer() {
+        return this.chewTimer;
+    }
+
+    public void setChewTimer(int timer) {
+        this.chewTimer = timer;
+    }
+
+    public int getTravelTimer() {
+        return this.travelTimer;
+    }
+
+    public void setTravelTimer(int timer) {
+        this.travelTimer = timer;
+    }
+
+    private static final EntityDataAccessor<Integer> DATA_COOLDOWN = SynchedEntityData.defineId(PixieEntity.class,
+            EntityDataSerializers.INT);
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_COOLDOWN, 0);
+    }
+
+    public int getCooldown() {
+        return this.entityData.get(DATA_COOLDOWN);
+    }
+
+    public void setCooldown(int cooldown) {
+        this.entityData.set(DATA_COOLDOWN, cooldown);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (!this.level().isClientSide && this.getCooldown() > 0) {
+            this.setCooldown(this.getCooldown() - 1);
+        }
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putInt("p_ChewTimer", this.getChewTimer());
+        tag.putInt("p_TravelTimer", this.getTravelTimer());
+        tag.putInt("p_Cooldown", this.getCooldown());
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        this.setChewTimer(tag.getInt("p_ChewTimer"));
+        this.setTravelTimer(tag.getInt("p_TravelTimer"));
+        this.setCooldown(tag.getInt("p_Cooldown"));
+    }
+
     public PixieEntity(EntityType<? extends PathfinderMob> entityType, Level level) {
         super(entityType, level);
         this.moveControl = new FlyingMoveControl(this, 20, true);

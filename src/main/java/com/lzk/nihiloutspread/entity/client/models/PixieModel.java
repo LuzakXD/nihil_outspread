@@ -1,6 +1,7 @@
 package com.lzk.nihiloutspread.entity.client.models;
 
 import com.lzk.nihiloutspread.NihilOutspread;
+import com.lzk.nihiloutspread.entity.PixieEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -17,9 +18,8 @@ import net.minecraft.client.renderer.RenderType;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.LivingEntity;
 
-public class PixieModel<T extends LivingEntity> extends HierarchicalModel<T> {
+public class PixieModel<T extends PixieEntity> extends HierarchicalModel<T> {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
 			ResourceLocation.fromNamespaceAndPath(NihilOutspread.MODID, "pixie"), "main");
 	private final ModelPart root;
@@ -106,6 +106,15 @@ public class PixieModel<T extends LivingEntity> extends HierarchicalModel<T> {
 		this.right_upper_wing.yRot = -upperAngle;
 		this.left_lower_wing.yRot = lowerAngle;
 		this.right_lower_wing.yRot = -lowerAngle;
+
+		PixieEntity pixie = (PixieEntity) entity;
+		float target = pixie.getCooldown() > 0 ? 50.0F * Mth.DEG_TO_RAD : 0.0F;
+		pixie.clientCooldownTilt = Mth.lerp(0.15F, pixie.clientCooldownTilt, target);
+
+		this.left_upper_wing.zRot = pixie.clientCooldownTilt;
+		this.right_upper_wing.zRot = pixie.clientCooldownTilt;
+		this.left_lower_wing.zRot = pixie.clientCooldownTilt;
+		this.right_lower_wing.zRot = pixie.clientCooldownTilt;
 	}
 
 	@Override
