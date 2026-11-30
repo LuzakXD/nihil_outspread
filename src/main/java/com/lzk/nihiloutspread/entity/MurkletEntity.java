@@ -51,6 +51,7 @@ public class MurkletEntity extends PathfinderMob {
     public final AnimationState digIdleState = new AnimationState();
     public final AnimationState undigState = new AnimationState();
     public final AnimationState biteState = new AnimationState();
+    public final AnimationState peekState = new AnimationState();
 
     @Override
     public void tick() {
@@ -92,6 +93,12 @@ public class MurkletEntity extends PathfinderMob {
                 this.biteState.startIfStopped(this.tickCount - progress);
             } else {
                 this.biteState.stop();
+            }
+
+            if (state == HIDE_STATE_PEEKING) {
+                this.peekState.startIfStopped(this.tickCount);
+            } else {
+                this.peekState.stop();
             }
         }
     }

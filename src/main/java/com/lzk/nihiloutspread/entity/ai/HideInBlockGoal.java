@@ -18,8 +18,10 @@ import java.util.List;
 public class HideInBlockGoal extends Goal {
 
     private static final int DIG_TICKS = 24;
-    private static final int HIDE_TICKS = 200;
     private static final int UNDIG_TICKS = 30;
+    private static final int PEEKING_TICKS = 20;
+    private static final int HIDE_TICKS = 200;
+
     private static final int SEARCH_RADIUS = 16;
 
     private double moveSpeed = 1.0D;
@@ -35,7 +37,7 @@ public class HideInBlockGoal extends Goal {
     private HideMode currentMode = HideMode.RANDOM;
 
     private enum Phase {
-        SEARCHING, MOVING, DIGGING, HIDING, UNDIGGING
+        SEARCHING, MOVING, DIGGING, HIDING, PEEKING, UNDIGGING
     }
 
     private final MurkletEntity mob;
@@ -58,7 +60,7 @@ public class HideInBlockGoal extends Goal {
                 case MurkletEntity.HIDE_STATE_DIGGING -> Phase.DIGGING;
                 case MurkletEntity.HIDE_STATE_HIDDEN -> Phase.HIDING;
                 case MurkletEntity.HIDE_STATE_UNDIGGING -> Phase.UNDIGGING;
-                case MurkletEntity.HIDE_STATE_PEEKING -> Phase.HIDING;
+                case MurkletEntity.HIDE_STATE_PEEKING -> Phase.PEEKING;
                 case MurkletEntity.HIDE_STATE_BITING -> Phase.HIDING;
                 default -> Phase.SEARCHING;
             };
@@ -143,7 +145,7 @@ public class HideInBlockGoal extends Goal {
 
             return;
         }
-        this.mob.setRandomTimer(this.mob.getRandom().nextInt(200));
+        this.mob.setRandomTimer(this.mob.getRandom().nextInt(100));
         this.phase = Phase.MOVING;
         this.mob.setDigTimer(0);
         this.mob.getNavigation().moveTo(
@@ -261,6 +263,14 @@ public class HideInBlockGoal extends Goal {
                 this.mob.setDigTimer(this.mob.getDigTimer() + 1);
 
                 boolean safeToExit;
+                int peek;
+
+                if (this.currentMode != HideMode.PANIC) {
+                    peek = this.mob.getRandom().nextInt(240);
+                } else {
+                    peek = 240;
+                }
+
                 if (this.currentMode == HideMode.PANIC) {
                     safeToExit = !isPanicking();
                 } else if (this.currentMode == HideMode.HUNT) {
@@ -269,9 +279,31 @@ public class HideInBlockGoal extends Goal {
                     safeToExit = this.mob.getDigTimer() >= (HIDE_TICKS + this.mob.getRandomTimer());
                 }
 
-                if (safeToExit) {
+                if (peek == 0) {
+                    this.mob.setHideState(MurkletEntity.HIDE_STATE_PEEKING);
+                    this.phase = Phase.PEEKING;
+                    this.mob.setDigTimer(0);
+                } else if (safeToExit) {
                     this.mob.setHideState(MurkletEntity.HIDE_STATE_UNDIGGING);
                     this.phase = Phase.UNDIGGING;
+                    this.mob.setDigTimer(0);
+                }
+            }
+
+            case PEEKING -> {
+                if (this.mob.hurtTime > 0) {
+                    this.mob.setHideCooldown(100);
+                    this.mob.setHideState(MurkletEntity.HIDE_STATE_UNDIGGING);
+                    this.phase = Phase.UNDIGGING;
+                    this.mob.setDigTimer(0);
+                    return;
+                }
+
+                this.mob.setDigTimer(this.mob.getDigTimer() + 1);
+
+                if (this.mob.getDigTimer() >= PEEKING_TICKS) {
+                    this.mob.setHideState(MurkletEntity.HIDE_STATE_HIDDEN);
+                    this.phase = Phase.HIDING;
                     this.mob.setDigTimer(0);
                 }
             }
@@ -301,7 +333,7 @@ public class HideInBlockGoal extends Goal {
     @Override
     public void stop() {
         boolean naturalEnd = this.mob.getHideState() == MurkletEntity.HIDE_STATE_NONE
-                || this.phase != Phase.HIDING;
+                || (this.phase != Phase.HIDING && this.phase != Phase.PEEKING);
         if (naturalEnd) {
             this.mob.setHideState(MurkletEntity.HIDE_STATE_NONE);
             this.mob.setHideTarget(null);
