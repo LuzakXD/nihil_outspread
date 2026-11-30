@@ -102,7 +102,7 @@ public class PixieEntity extends PathfinderMob {
                 .add(Attributes.MAX_HEALTH, 2.0D)
                 .add(Attributes.FLYING_SPEED, 0.1F)
                 .add(Attributes.MOVEMENT_SPEED, 0.1F)
-                .add(Attributes.FOLLOW_RANGE, 48.0)
+                .add(Attributes.FOLLOW_RANGE, 12.0)
                 .add(Attributes.SCALE, 0.75D);
     }
 
@@ -135,12 +135,13 @@ public class PixieEntity extends PathfinderMob {
                 return false;
             }
         });
-        this.goalSelector.addGoal(2, new AvoidEntityGoal<>(
+
+        this.goalSelector.addGoal(2, new SeekBushLikeGoal(this));
+
+        this.goalSelector.addGoal(3, new AvoidEntityGoal<>(
                 this, MurkletEntity.class, 12.0F, 1.0, 1.2,
                 entity -> entity instanceof MurkletEntity m
                         && m.getHideState() == MurkletEntity.HIDE_STATE_NONE));
-
-        this.goalSelector.addGoal(3, new SeekBushLikeGoal(this));
 
         WaterAvoidingRandomFlyingGoal flyingGoal = new WaterAvoidingRandomFlyingGoal(this, 1.0D);
         flyingGoal.setInterval(15);
