@@ -125,7 +125,13 @@ public class MurkletModel<T extends LivingEntity> extends HierarchicalModel<T> {
                         int state = rv.getHideState();
 
                         if (state == MurkletEntity.HIDE_STATE_NONE) {
-                                this.animateWalk(MurkletAnimations.walk, limbSwing, limbSwingAmount, 2.5f, 2.5f);
+                                if (rv.isSilly()) {
+                                        this.animateWalk(MurkletAnimations.walk_alt, limbSwing, limbSwingAmount, 2.5f,
+                                                        2.5f);
+                                } else {
+                                        this.animateWalk(MurkletAnimations.walk, limbSwing, limbSwingAmount, 2.5f,
+                                                        2.5f);
+                                }
                         } else {
                                 this.animate(rv.digState, MurkletAnimations.dig, ageInTicks, 1.0f);
                                 this.animate(rv.digIdleState, MurkletAnimations.dig_idle, ageInTicks, 1.0f);

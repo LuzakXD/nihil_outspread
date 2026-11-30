@@ -4,9 +4,6 @@ import com.lzk.nihiloutspread.entity.ai.SeekBushLikeGoal;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.PathfinderMob;
@@ -32,8 +29,21 @@ public class PixieEntity extends PathfinderMob {
 
     private int chewTimer;
     private int travelTimer;
+    private int travelCooldown;
 
-    public float clientCooldownTilt = 0.0F;
+    public static final byte EVENT_COOLDOWN_SHORT = 10;
+    public static final byte EVENT_COOLDOWN_LONG = 11;
+
+    public int clientCooldownTicks = 0;
+    public float clientCooldownTilt = 0.0f;
+
+    public void triggerCooldown(int ticks) {
+        this.setCooldown(ticks);
+        if (!this.level().isClientSide) {
+            byte eventId = ticks >= 200 ? EVENT_COOLDOWN_LONG : EVENT_COOLDOWN_SHORT;
+            this.level().broadcastEntityEvent(this, eventId);
+        }
+    }
 
     public int getChewTimer() {
         return this.chewTimer;
@@ -51,21 +61,12 @@ public class PixieEntity extends PathfinderMob {
         this.travelTimer = timer;
     }
 
-    private static final EntityDataAccessor<Integer> DATA_COOLDOWN = SynchedEntityData.defineId(PixieEntity.class,
-            EntityDataSerializers.INT);
-
-    @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(DATA_COOLDOWN, 0);
-    }
-
     public int getCooldown() {
-        return this.entityData.get(DATA_COOLDOWN);
+        return this.travelCooldown;
     }
 
     public void setCooldown(int cooldown) {
-        this.entityData.set(DATA_COOLDOWN, cooldown);
+        this.travelCooldown = cooldown;
     }
 
     @Override
@@ -74,6 +75,24 @@ public class PixieEntity extends PathfinderMob {
         if (!this.level().isClientSide && this.getCooldown() > 0) {
             this.setCooldown(this.getCooldown() - 1);
         }
+        if (this.level().isClientSide && this.clientCooldownTicks > 0) {
+            this.clientCooldownTicks--;
+        }
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (this.level().isClientSide) {
+            if (id == EVENT_COOLDOWN_SHORT) {
+                this.clientCooldownTicks = 60;
+                return;
+            }
+            if (id == EVENT_COOLDOWN_LONG) {
+                this.clientCooldownTicks = 200;
+                return;
+            }
+        }
+        super.handleEntityEvent(id);
     }
 
     @Override

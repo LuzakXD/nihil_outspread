@@ -4,11 +4,14 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -18,10 +21,13 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
+import javax.annotation.Nullable;
 
 import com.lzk.nihiloutspread.entity.ai.BitePixieGoal;
 import com.lzk.nihiloutspread.entity.ai.HideInBlockGoal;
@@ -52,6 +58,10 @@ public class MurkletEntity extends PathfinderMob {
         if (!this.level().isClientSide()) {
             if (this.hideCooldown > 0) {
                 this.hideCooldown--;
+            }
+
+            if (this.biteCooldown > 0) {
+                this.biteCooldown--;
             }
         }
 
@@ -97,6 +107,9 @@ public class MurkletEntity extends PathfinderMob {
     private static final EntityDataAccessor<Integer> DATA_HIDE_STATE = SynchedEntityData.defineId(
             MurkletEntity.class, EntityDataSerializers.INT);
 
+    private static final EntityDataAccessor<Boolean> DATA_SILLY = SynchedEntityData.defineId(
+            MurkletEntity.class, EntityDataSerializers.BOOLEAN);
+
     private static final EntityDataAccessor<Optional<GlobalPos>> DATA_HIDE_TARGET = SynchedEntityData.defineId(
             MurkletEntity.class, EntityDataSerializers.OPTIONAL_GLOBAL_POS);
 
@@ -107,6 +120,7 @@ public class MurkletEntity extends PathfinderMob {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_HIDE_STATE, HIDE_STATE_NONE);
+        builder.define(DATA_SILLY, false);
         builder.define(DATA_HIDE_TARGET, Optional.empty());
         builder.define(DATA_BITE_TIMER, 0);
     }
@@ -133,6 +147,14 @@ public class MurkletEntity extends PathfinderMob {
 
     public void setHideState(int state) {
         this.entityData.set(DATA_HIDE_STATE, state);
+    }
+
+    public boolean isSilly() {
+        return this.entityData.get(DATA_SILLY);
+    }
+
+    public void setSilly(boolean bobao) {
+        this.entityData.set(DATA_SILLY, bobao);
     }
 
     public int getDigTimer() {
@@ -193,6 +215,18 @@ public class MurkletEntity extends PathfinderMob {
 
     public MurkletEntity(EntityType<? extends PathfinderMob> entityType, Level level) {
         super(entityType, level);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
+            MobSpawnType spawnType,
+            @Nullable SpawnGroupData spawnGroupData) {
+        SpawnGroupData data = super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
+        if (level.getLevel() != null && !level.getLevel().isClientSide) {
+            this.setSilly(this.getRandom().nextFloat() < 0.1f);
+        }
+        return data;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -287,6 +321,7 @@ public class MurkletEntity extends PathfinderMob {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("m_HideState", this.getHideState());
+        tag.putBoolean("m_Silly", this.isSilly());
         tag.putInt("m_DigTimer", this.getDigTimer());
         tag.putInt("m_HideCooldown", this.getHideCooldown());
         tag.putInt("m_RandomTimer", this.getRandomTimer());
@@ -314,6 +349,7 @@ public class MurkletEntity extends PathfinderMob {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         this.setHideState(tag.getInt("m_HideState"));
+        this.setSilly(tag.getBoolean("m_Silly"));
         this.setDigTimer(tag.getInt("m_DigTimer"));
         this.setHideCooldown(tag.getInt("m_HideCooldown"));
         this.setRandomTimer(tag.getInt("m_RandomTimer"));

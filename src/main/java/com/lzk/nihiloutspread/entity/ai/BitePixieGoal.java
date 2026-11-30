@@ -30,6 +30,10 @@ public class BitePixieGoal extends Goal {
     @Override
     public boolean canUse() {
 
+        if (this.mob.getBiteCooldown() > 0) {
+            return false;
+        }
+
         int state = this.mob.getHideState();
         if (state != MurkletEntity.HIDE_STATE_HIDDEN
                 && state != MurkletEntity.HIDE_STATE_PEEKING) {
@@ -51,11 +55,6 @@ public class BitePixieGoal extends Goal {
 
     @Override
     public void tick() {
-
-        if (this.mob.getBiteCooldown() > 0) {
-            this.mob.setBiteCooldown(this.mob.getBiteCooldown() - 1);
-            return;
-        }
 
         boolean isBiting = this.mob.getHideState() == MurkletEntity.HIDE_STATE_BITING;
 

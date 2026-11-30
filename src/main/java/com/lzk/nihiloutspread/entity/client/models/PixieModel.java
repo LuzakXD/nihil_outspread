@@ -108,13 +108,13 @@ public class PixieModel<T extends PixieEntity> extends HierarchicalModel<T> {
 		this.right_lower_wing.yRot = -lowerAngle;
 
 		PixieEntity pixie = (PixieEntity) entity;
-		float target = pixie.getCooldown() > 0 ? 50.0F * Mth.DEG_TO_RAD : 0.0F;
+		float target = pixie.clientCooldownTicks > 0 ? 50.0F * Mth.DEG_TO_RAD : 0.0F;
 		pixie.clientCooldownTilt = Mth.lerp(0.15F, pixie.clientCooldownTilt, target);
 
-		this.left_upper_wing.zRot = pixie.clientCooldownTilt;
-		this.right_upper_wing.zRot = pixie.clientCooldownTilt;
-		this.left_lower_wing.zRot = pixie.clientCooldownTilt;
-		this.right_lower_wing.zRot = pixie.clientCooldownTilt;
+		this.left_upper_wing.xRot += pixie.clientCooldownTilt;
+		this.right_upper_wing.xRot += pixie.clientCooldownTilt;
+		this.left_lower_wing.xRot += pixie.clientCooldownTilt;
+		this.right_lower_wing.xRot += pixie.clientCooldownTilt;
 	}
 
 	@Override

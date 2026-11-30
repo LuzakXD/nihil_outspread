@@ -76,7 +76,7 @@ public class SeekBushLikeGoal extends Goal {
                 || (this.targetMurklet.getHideState() != MurkletEntity.HIDE_STATE_HIDDEN
                         && this.targetMurklet.getHideState() != MurkletEntity.HIDE_STATE_PEEKING)))
                 || hasVisibleMurkletNearby()) {
-            this.mob.setCooldown(60);
+            this.mob.triggerCooldown(60);
             this.stop();
             return;
         }
@@ -108,14 +108,14 @@ public class SeekBushLikeGoal extends Goal {
             if (distSqr < 0.64) {
                 this.mob.setChewTimer(this.mob.getChewTimer() + 1);
                 if (this.mob.getChewTimer() >= CHEW_TICKS) {
-                    this.mob.setCooldown(200);
+                    this.mob.triggerCooldown(200);
                     this.stop();
                 }
             }
         } else {
             this.mob.setTravelTimer(this.mob.getTravelTimer() + 1);
             if (this.mob.getTravelTimer() > 120) {
-                this.mob.setCooldown(60);
+                this.mob.triggerCooldown(60);
                 this.stop();
                 return;
             }
