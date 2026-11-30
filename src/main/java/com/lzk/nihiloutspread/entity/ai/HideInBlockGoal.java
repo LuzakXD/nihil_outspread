@@ -22,6 +22,9 @@ public class HideInBlockGoal extends Goal {
     private static final int PEEKING_TICKS = 20;
     private static final int HIDE_TICKS = 200;
 
+    private double offsetX = 0.0D;
+    private double offsetZ = 0.0D;
+
     private static final int SEARCH_RADIUS = 16;
 
     private double moveSpeed = 1.0D;
@@ -148,10 +151,14 @@ public class HideInBlockGoal extends Goal {
         this.mob.setRandomTimer(this.mob.getRandom().nextInt(100));
         this.phase = Phase.MOVING;
         this.mob.setDigTimer(0);
+
+        this.offsetX = (this.mob.getRandom().nextDouble() * 2.0D - 1.0D) * 0.25D;
+        this.offsetZ = (this.mob.getRandom().nextDouble() * 2.0D - 1.0D) * 0.25D;
+
         this.mob.getNavigation().moveTo(
-                targetPos.getX() + 0.5,
+                targetPos.getX() + 0.5 + this.offsetX,
                 targetPos.getY() + 1,
-                targetPos.getZ() + 0.5,
+                targetPos.getZ() + 0.5 + this.offsetZ,
                 this.moveSpeed);
     }
 
@@ -204,9 +211,9 @@ public class HideInBlockGoal extends Goal {
 
         switch (phase) {
             case MOVING -> {
-                double cx = targetPos.getX() + 0.5;
+                double cx = targetPos.getX() + 0.5 + this.offsetX;
                 double cy = targetPos.getY() + 1.0;
-                double cz = targetPos.getZ() + 0.5;
+                double cz = targetPos.getZ() + 0.5 + this.offsetZ;
                 double distSqr = this.mob.distanceToSqr(cx, cy, cz);
 
                 this.mob.setSearchTimer(this.mob.getSearchTimer() + 1);

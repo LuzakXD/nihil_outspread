@@ -122,7 +122,7 @@ public class PixieEntity extends PathfinderMob {
                 .add(Attributes.FLYING_SPEED, 0.1F)
                 .add(Attributes.MOVEMENT_SPEED, 0.1F)
                 .add(Attributes.FOLLOW_RANGE, 12.0)
-                .add(Attributes.SCALE, 0.75D);
+                .add(Attributes.SCALE, 0.6D);
     }
 
     @Override

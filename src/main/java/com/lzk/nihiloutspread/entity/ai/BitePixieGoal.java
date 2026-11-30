@@ -11,7 +11,7 @@ import net.minecraft.world.entity.ai.goal.Goal;
 
 public class BitePixieGoal extends Goal {
 
-    private static final double CLOSE_RADIUS = 0.45D;
+    private static final double CLOSE_RADIUS = 0.3D;
     private static final double CANCEL_RADIUS = 1.2D;
     private static final int BITE_TICKS = 15;
     private static final int BITE_HIT_TICK = 4;
@@ -27,6 +27,10 @@ public class BitePixieGoal extends Goal {
         this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
     }
 
+    private boolean isPanicking() {
+        return this.mob.getLastHurtByMob() != null || this.mob.isOnFire() || this.mob.isFreezing();
+    }
+
     @Override
     public boolean canUse() {
 
@@ -34,9 +38,18 @@ public class BitePixieGoal extends Goal {
             return false;
         }
 
+        boolean panicking = isPanicking();
+        long hungerThreshold = 20L * 60L * 7L;
+        boolean hungry = !panicking
+                && this.mob.level().getGameTime() - this.mob.getLastTimeEaten() > hungerThreshold;
+
         int state = this.mob.getHideState();
         if (state != MurkletEntity.HIDE_STATE_HIDDEN
                 && state != MurkletEntity.HIDE_STATE_PEEKING) {
+            return false;
+        }
+
+        if (!hungry) {
             return false;
         }
 
@@ -76,7 +89,7 @@ public class BitePixieGoal extends Goal {
         this.mob.setBiteTimer(biteProgress);
 
         if (this.target != null && this.target.isAlive()) {
-            this.mob.getLookControl().setLookAt(this.target, 30.0F, 30.0F);
+            this.mob.getLookControl().setLookAt(this.target, 30.0F, 0.0F);
         }
 
         if (!this.hasBitten && biteProgress >= BITE_HIT_TICK) {

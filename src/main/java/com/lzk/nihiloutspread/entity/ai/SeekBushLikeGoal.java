@@ -108,7 +108,7 @@ public class SeekBushLikeGoal extends Goal {
             if (distSqr < 0.64) {
                 this.mob.setChewTimer(this.mob.getChewTimer() + 1);
                 if (this.mob.getChewTimer() >= CHEW_TICKS) {
-                    this.mob.triggerCooldown(200);
+                    this.mob.triggerCooldown(240);
                     this.stop();
                 }
             }

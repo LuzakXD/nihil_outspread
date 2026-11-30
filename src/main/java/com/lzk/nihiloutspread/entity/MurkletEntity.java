@@ -108,6 +108,7 @@ public class MurkletEntity extends PathfinderMob {
     private int randomTimer;
     private int searchTimer;
     private int waitTimer;
+    private int biteTimer;
     private int biteCooldown;
     private long lastTimeEaten;
 
@@ -120,24 +121,20 @@ public class MurkletEntity extends PathfinderMob {
     private static final EntityDataAccessor<Optional<GlobalPos>> DATA_HIDE_TARGET = SynchedEntityData.defineId(
             MurkletEntity.class, EntityDataSerializers.OPTIONAL_GLOBAL_POS);
 
-    private static final EntityDataAccessor<Integer> DATA_BITE_TIMER = SynchedEntityData.defineId(MurkletEntity.class,
-            EntityDataSerializers.INT);
-
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_HIDE_STATE, HIDE_STATE_NONE);
         builder.define(DATA_SILLY, false);
         builder.define(DATA_HIDE_TARGET, Optional.empty());
-        builder.define(DATA_BITE_TIMER, 0);
     }
 
     public int getBiteTimer() {
-        return this.entityData.get(DATA_BITE_TIMER);
+        return this.biteTimer;
     }
 
     public void setBiteTimer(int time) {
-        this.entityData.set(DATA_BITE_TIMER, time);
+        this.biteTimer = time;
     }
 
     public int getBiteCooldown() {
@@ -231,7 +228,7 @@ public class MurkletEntity extends PathfinderMob {
             @Nullable SpawnGroupData spawnGroupData) {
         SpawnGroupData data = super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
         if (level.getLevel() != null && !level.getLevel().isClientSide) {
-            this.setSilly(this.getRandom().nextFloat() < 0.1f);
+            this.setSilly(this.getRandom().nextFloat() < 0.01f);
         }
         return data;
     }

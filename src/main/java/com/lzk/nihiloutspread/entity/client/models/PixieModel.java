@@ -90,8 +90,17 @@ public class PixieModel<T extends PixieEntity> extends HierarchicalModel<T> {
 			float ageInTicks, float netHeadYaw, float headPitch) {
 		this.root.getAllParts().forEach(ModelPart::resetPose);
 
+		PixieEntity pixie = (PixieEntity) entity;
+		float target = pixie.clientCooldownTicks > 0 ? 45F * Mth.DEG_TO_RAD : 0.0F;
+		pixie.clientCooldownTilt = Mth.lerp(0.15F, pixie.clientCooldownTilt, target);
+
+		float flapStartTarget = pixie.clientCooldownTicks > 0 ? 0.6F : 1.2F;
+		float flapEndTarget = pixie.clientCooldownTicks > 0 ? 1.2F : 0.6F;
+
 		final float maxAngleRad = 67.5F * Mth.DEG_TO_RAD;
-		final float flapSpeed = 0.6F;
+
+		final float flapSpeed = Mth.lerp(0.15F, flapStartTarget, flapEndTarget);
+		;
 		final float lowerDelay = 0.8F;
 
 		float phase = ageInTicks * flapSpeed;
@@ -107,14 +116,10 @@ public class PixieModel<T extends PixieEntity> extends HierarchicalModel<T> {
 		this.left_lower_wing.yRot = lowerAngle;
 		this.right_lower_wing.yRot = -lowerAngle;
 
-		PixieEntity pixie = (PixieEntity) entity;
-		float target = pixie.clientCooldownTicks > 0 ? 50.0F * Mth.DEG_TO_RAD : 0.0F;
-		pixie.clientCooldownTilt = Mth.lerp(0.15F, pixie.clientCooldownTilt, target);
-
-		this.left_upper_wing.xRot += pixie.clientCooldownTilt;
-		this.right_upper_wing.xRot += pixie.clientCooldownTilt;
-		this.left_lower_wing.xRot += pixie.clientCooldownTilt;
-		this.right_lower_wing.xRot += pixie.clientCooldownTilt;
+		this.left_upper_wing.xRot -= pixie.clientCooldownTilt;
+		this.right_upper_wing.xRot -= pixie.clientCooldownTilt;
+		this.left_lower_wing.xRot -= pixie.clientCooldownTilt;
+		this.right_lower_wing.xRot -= pixie.clientCooldownTilt;
 	}
 
 	@Override
