@@ -221,6 +221,18 @@ public class MurkletEntity extends PathfinderMob {
         super(entityType, level);
     }
 
+    public boolean isVisible() {
+        int state = this.getHideState();
+        return state == HIDE_STATE_NONE || state == HIDE_STATE_DIGGING || state == HIDE_STATE_UNDIGGING
+                || state == HIDE_STATE_PEEKING;
+    }
+
+    public boolean isHiding() {
+        int state = this.getHideState();
+        return state == HIDE_STATE_HIDDEN || state == HIDE_STATE_DIGGING || state == HIDE_STATE_UNDIGGING
+                || state == HIDE_STATE_PEEKING || state == HIDE_STATE_BITING;
+    }
+
     @Override
     @SuppressWarnings("deprecation")
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
@@ -229,6 +241,7 @@ public class MurkletEntity extends PathfinderMob {
         SpawnGroupData data = super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
         if (level.getLevel() != null && !level.getLevel().isClientSide) {
             this.setSilly(this.getRandom().nextFloat() < 0.01f);
+            this.setLastTimeEaten(level.getLevel().getGameTime());
         }
         return data;
     }

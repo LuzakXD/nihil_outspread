@@ -57,8 +57,7 @@ public class SeekBushLikeGoal extends Goal {
         return !this.mob.level().getEntitiesOfClass(
                 MurkletEntity.class,
                 this.mob.getBoundingBox().inflate(10.0D),
-                m -> m.getHideState() == MurkletEntity.HIDE_STATE_NONE
-                        || m.getHideState() == MurkletEntity.HIDE_STATE_BITING)
+                m -> m.isVisible())
                 .isEmpty();
     }
 

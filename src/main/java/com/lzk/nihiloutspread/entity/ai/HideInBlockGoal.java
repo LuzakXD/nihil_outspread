@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Set;
 
 public class HideInBlockGoal extends Goal {
 
@@ -25,7 +26,7 @@ public class HideInBlockGoal extends Goal {
     private double offsetX = 0.0D;
     private double offsetZ = 0.0D;
 
-    private static final int SEARCH_RADIUS = 16;
+    private static final int SEARCH_RADIUS = 8;
 
     private double moveSpeed = 1.0D;
 
@@ -76,7 +77,7 @@ public class HideInBlockGoal extends Goal {
             return false;
 
         boolean panicking = isPanicking();
-        long hungerThreshold = 20L * 60L * 7L;
+        long hungerThreshold = 20L * 60L * 5L;
         boolean hungry = !panicking
                 && this.mob.level().getGameTime() - this.mob.getLastTimeEaten() > hungerThreshold;
 
@@ -93,11 +94,6 @@ public class HideInBlockGoal extends Goal {
                 this.currentMode = HideMode.RANDOM;
                 this.targetPos = findHidingSpot(false);
             }
-        } else {
-            if (this.mob.getRandom().nextInt(250) != 0)
-                return false;
-            this.currentMode = HideMode.RANDOM;
-            this.targetPos = findHidingSpot(false);
         }
         if (this.targetPos == null)
             return false;
@@ -112,26 +108,28 @@ public class HideInBlockGoal extends Goal {
                 PixieEntity.class,
                 this.mob.getBoundingBox().inflate(24.0),
                 PixieEntity::isAlive);
+        if (pixies.isEmpty())
+            return null;
 
         BlockPos best = null;
         double bestScore = Double.MAX_VALUE;
+
+        Set<BlockPos> occupied = getOccupiedPositions();
 
         for (BlockPos pos : BlockPos.betweenClosed(
                 origin.offset(-SEARCH_RADIUS, -2, -SEARCH_RADIUS),
                 origin.offset(SEARCH_RADIUS, 2, SEARCH_RADIUS))) {
             if (!isValidHidingBlock(pos))
                 continue;
-            if (occupiedByOther(pos))
+            if (occupied.contains(pos))
                 continue;
             if (alreadyVisited(pos))
                 continue;
 
-            // Distância até a pixie mais próxima deste bush
             double minPixieDist = pixies.stream()
                     .mapToDouble(p -> p.blockPosition().distSqr(pos))
                     .min().orElse(Double.MAX_VALUE);
 
-            // Score combina "perto do Murklet" + "perto da Pixie"
             double score = origin.distSqr(pos) + minPixieDist;
             if (score < bestScore) {
                 bestScore = score;
@@ -139,6 +137,18 @@ public class HideInBlockGoal extends Goal {
             }
         }
         return best;
+    }
+
+    private java.util.Set<BlockPos> getOccupiedPositions() {
+        return this.mob.level().getEntitiesOfClass(
+                MurkletEntity.class,
+                this.mob.getBoundingBox().inflate(SEARCH_RADIUS + 2.0D),
+                other -> other != this.mob && other.getHideTarget() != null)
+                .stream()
+                .map(m -> m.getHideTarget())
+                .filter(gp -> gp.dimension() == this.mob.level().dimension())
+                .map(GlobalPos::pos)
+                .collect(java.util.stream.Collectors.toSet());
     }
 
     @Override
@@ -286,7 +296,7 @@ public class HideInBlockGoal extends Goal {
                     safeToExit = this.mob.getDigTimer() >= (HIDE_TICKS + this.mob.getRandomTimer());
                 }
 
-                if (peek == 0) {
+                if (peek == 0 && this.mob.isSilly()) {
                     this.mob.setHideState(MurkletEntity.HIDE_STATE_PEEKING);
                     this.phase = Phase.PEEKING;
                     this.mob.setDigTimer(0);

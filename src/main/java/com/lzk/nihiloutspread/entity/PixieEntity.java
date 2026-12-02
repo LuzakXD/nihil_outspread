@@ -1,5 +1,7 @@
 package com.lzk.nihiloutspread.entity;
 
+import java.util.List;
+
 import com.lzk.nihiloutspread.entity.ai.SeekBushLikeGoal;
 
 import net.minecraft.core.BlockPos;
@@ -157,10 +159,7 @@ public class PixieEntity extends PathfinderMob {
 
         this.goalSelector.addGoal(2, new SeekBushLikeGoal(this));
 
-        this.goalSelector.addGoal(3, new AvoidEntityGoal<>(
-                this, MurkletEntity.class, 12.0F, 1.0, 1.2,
-                entity -> entity instanceof MurkletEntity m
-                        && m.getHideState() == MurkletEntity.HIDE_STATE_NONE));
+        this.goalSelector.addGoal(3, new PixieAvoidMurkletGoal(this, 12.0F, 1.0, 1.2));
 
         WaterAvoidingRandomFlyingGoal flyingGoal = new WaterAvoidingRandomFlyingGoal(this, 1.0D);
         flyingGoal.setInterval(15);
@@ -193,4 +192,59 @@ public class PixieEntity extends PathfinderMob {
     @Override
     protected void checkFallDamage(double y, boolean onGround, BlockState state, BlockPos pos) {
     }
+
+    // thanks wolf for the idea
+    class PixieAvoidMurkletGoal extends AvoidEntityGoal<MurkletEntity> {
+        private final PixieEntity pixie;
+        private final float maxDist;
+
+        public PixieAvoidMurkletGoal(PixieEntity pixie, float maxDist,
+                double walkSpeedModifier, double sprintSpeedModifier) {
+            super(pixie, MurkletEntity.class, maxDist, walkSpeedModifier, sprintSpeedModifier);
+            this.pixie = pixie;
+            this.maxDist = maxDist;
+        }
+
+        @Override
+        public boolean canUse() {
+            List<MurkletEntity> candidates = this.pixie.level().getEntitiesOfClass(
+                    MurkletEntity.class,
+                    this.pixie.getBoundingBox().inflate(this.maxDist, this.maxDist, this.maxDist),
+                    m -> m.isAlive() && m.isVisible());
+            if (candidates.isEmpty())
+                return false;
+
+            this.toAvoid = candidates.stream()
+                    .min(java.util.Comparator.comparingDouble(this.pixie::distanceToSqr))
+                    .orElse(null);
+            if (this.toAvoid == null)
+                return false;
+
+            @SuppressWarnings("null")
+            Vec3 away = this.pixie.position().subtract(this.toAvoid.position());
+            if (away.lengthSqr() < 1.0E-6) {
+                away = new Vec3(
+                        this.pixie.getRandom().nextDouble() - 0.5,
+                        0,
+                        this.pixie.getRandom().nextDouble() - 0.5);
+            }
+            away = away.normalize();
+
+            Vec3 target = HoverRandomPos.getPos(
+                    this.pixie, 10, 7,
+                    (float) away.x, (float) away.z,
+                    (float) (Math.PI / 2F), 3, 1);
+            if (target == null) {
+                target = AirAndWaterRandomPos.getPos(
+                        this.pixie, 10, 7, 3,
+                        away.x, away.z, (float) (Math.PI / 2F));
+            }
+            if (target == null)
+                return false;
+
+            this.path = this.pathNav.createPath(target.x, target.y, target.z, 0);
+            return this.path != null;
+        }
+    }
+
 }
