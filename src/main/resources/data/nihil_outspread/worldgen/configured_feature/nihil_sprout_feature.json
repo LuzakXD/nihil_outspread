@@ -1,7 +1,7 @@
 {
   "type": "minecraft:random_patch",
   "config": {
-    "tries": 32,
+    "tries": 96,
     "xz_spread": 8,
     "y_spread": 5,
     "feature": {

@@ -51,6 +51,7 @@ public class NihilOutspread {
         ModEntities.ENTITY_TYPE.register(modEventBus);
         ModFeatures.REGISTRY.register(modEventBus);
         ModFeatures.FOLIAGE_PLACERS.register(modEventBus);
+        ModFeatures.TREE_DECORATORS.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class

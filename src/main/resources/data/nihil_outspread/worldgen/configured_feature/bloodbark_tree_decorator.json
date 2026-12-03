@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": {
+      "feature": {
+        "type": "minecraft:no_op",
+        "config": {}
+      },
+      "placement": []
+    },
+    "features": [
+      {
+        "chance": 0.5,
+        "feature": {
+          "feature": "nihil_outspread:nihil_petals_feature",
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.25,
+        "feature": {
+          "feature": "nihil_outspread:nihil_sprout_feature",
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.1,
+        "feature": {
+          "feature": "nihil_outspread:bloodbark_mini_tree",
+          "placement": []
+        }
+      }
+    ]
+  }
+}

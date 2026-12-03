@@ -1,0 +1,93 @@
+{
+    "type": "minecraft:random_patch",
+    "config": {
+        "tries": 16,
+        "xz_spread": 12,
+        "y_spread": 4,
+        "feature": {
+            "feature": {
+                "type": "minecraft:block_column",
+                "config": {
+                    "allowed_placement": {
+                        "type": "minecraft:all_of",
+                        "predicates": [
+                            {
+                                "type": "minecraft:matching_blocks",
+                                "blocks": "minecraft:air"
+                            },
+                            {
+                                "type": "minecraft:any_of",
+                                "predicates": [
+                                    {
+                                        "type": "minecraft:would_survive",
+                                        "state": {
+                                            "Name": "nihil_outspread:bloodbark_sapling"
+                                        },
+                                        "offset": [
+                                            0,
+                                            -1,
+                                            0
+                                        ]
+                                    },
+                                    {
+                                        "type": "minecraft:would_survive",
+                                        "state": {
+                                            "Name": "nihil_outspread:bloodbark_sapling"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "direction": "up",
+                    "prioritize_tip": true,
+                    "layers": [
+                        {
+                            "height": 1,
+                            "provider": {
+                                "type": "minecraft:simple_state_provider",
+                                "state": {
+                                    "Name": "nihil_outspread:bloodbark_log"
+                                }
+                            }
+                        },
+                        {
+                            "height": 1,
+                            "provider": {
+                                "type": "minecraft:simple_state_provider",
+                                "state": {
+                                    "Name": "nihil_outspread:bloodspine"
+                                }
+                            }
+                        }
+                    ]
+                }
+            },
+            "placement": [
+                {
+                    "type": "minecraft:block_predicate_filter",
+                    "predicate": {
+                        "type": "minecraft:all_of",
+                        "predicates": [
+                            {
+                                "type": "minecraft:matching_blocks",
+                                "blocks": "minecraft:air"
+                            },
+                            {
+                                "type": "minecraft:would_survive",
+                                "state": {
+                                    "Name": "nihil_outspread:bloodspine"
+                                },
+                                "offset": [
+                                    0,
+                                    0,
+                                    0
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}
