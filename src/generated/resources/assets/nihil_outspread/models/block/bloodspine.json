@@ -1,5 +1,5 @@
 {
-  "parent": "nihil_outspread:block/big_cross",
+  "parent": "nihil_outspread:block/extras/big_cross",
   "render_type": "minecraft:cutout",
   "textures": {
     "cross": "nihil_outspread:block/nihil/bloodspine"

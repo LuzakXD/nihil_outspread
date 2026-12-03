@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:noise",
+  "noise": "nihil_outspread:surface/surface_erosion",
+  "xz_scale": 3.5,
+  "y_scale": 8.5
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "nihil_outspread:block/extras/cross_crop",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cross_crop": "nihil_outspread:block/abyss/small_milky_swirl"
+  }
+}

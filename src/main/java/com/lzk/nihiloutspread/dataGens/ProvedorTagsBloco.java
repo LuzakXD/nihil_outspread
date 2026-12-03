@@ -12,6 +12,7 @@ import com.lzk.nihiloutspread.init.ModTags;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -35,6 +36,8 @@ public class ProvedorTagsBloco extends BlockTagsProvider {
         tagVariantes(ModBlocks.VELVESTONE_FAMILY);
 
         tagVariantes(ModBlocks.ABYSSAL_STONE_FAMILY);
+
+        tagVariantes(ModBlocks.ABYSSAL_MOSS_FAMILY);
 
         tagVariantes(ModBlocks.NYVERIN_FAMILY);
         tagVariantes(ModBlocks.SPIRAL_FAMILY);
@@ -70,10 +73,14 @@ public class ProvedorTagsBloco extends BlockTagsProvider {
                 ModBlocks.ABYSSAL_STONE.get(),
                 ModBlocks.ABYSSAL_MOSSY_STONE.get());
 
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).addTag(ModTags.Blocks.BASE_STONE_NIHIL);
+
         tag(ModTags.Blocks.DIRTY_BLOCKS).add(
                 ModBlocks.NIHIL_DIRT.get(),
                 ModBlocks.NIHIL_GRASS_BLOCK.get(),
                 ModBlocks.CHECKER_GRASS_BLOCK.get());
+
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).addTag(ModTags.Blocks.DIRTY_BLOCKS);
 
         tag(ModTags.Blocks.MOSSY_BLOCKS).add(
                 ModBlocks.ABYSSAL_MOSS_BLOCK.get(),
@@ -90,6 +97,37 @@ public class ProvedorTagsBloco extends BlockTagsProvider {
                 ModBlocks.BLOODBARK_FAMILY.folha.get(),
                 ModBlocks.SPIRAL_FAMILY.folha.get());
 
+        tag(ModTags.Blocks.ABYSSAL_BUSHES_MAY_PLACE_ON).addTag(ModTags.Blocks.MOSSY_BLOCKS);
+
+        tag(ModTags.Blocks.ABYSSAL_BUSHES).add(
+                ModBlocks.BUTTERFLY_GRASS.get(),
+                ModBlocks.SWIRLING_GRASS.get(),
+                ModBlocks.TWISTED_GRASS.get());
+
+        tag(ModTags.Blocks.ABYSSAL_FLOWERS).add(
+                ModBlocks.COLD_TOWER.get(),
+                ModBlocks.PINK_RIBBON.get(),
+                ModBlocks.RED_HEADS.get(),
+                ModBlocks.MILKY_SWIRL.get(),
+                ModBlocks.SMALL_MILKY_SWIRL.get(),
+                ModBlocks.SWIRLING_VINES_PLANT.get(),
+                ModBlocks.SWIRLING_VINES.get());
+
+        tag(BlockTags.REPLACEABLE).addTag(ModTags.Blocks.ABYSSAL_BUSHES);
+        tag(BlockTags.ENCHANTMENT_POWER_TRANSMITTER).addTag(ModTags.Blocks.ABYSSAL_BUSHES);
+        tag(BlockTags.SWORD_EFFICIENT).addTag(ModTags.Blocks.ABYSSAL_BUSHES);
+        tag(BlockTags.MINEABLE_WITH_HOE).addTag(ModTags.Blocks.ABYSSAL_BUSHES);
+
+        tag(BlockTags.REPLACEABLE).addTag(ModTags.Blocks.ABYSSAL_FLOWERS);
+        tag(BlockTags.ENCHANTMENT_POWER_TRANSMITTER).addTag(ModTags.Blocks.ABYSSAL_FLOWERS);
+        tag(BlockTags.SWORD_EFFICIENT).addTag(ModTags.Blocks.ABYSSAL_FLOWERS);
+        tag(BlockTags.MINEABLE_WITH_HOE).addTag(ModTags.Blocks.ABYSSAL_FLOWERS);
+
+        tag(BlockTags.FLOWERS).addTag(ModTags.Blocks.ABYSSAL_FLOWERS);
+        tag(BlockTags.SMALL_FLOWERS).addTag(ModTags.Blocks.ABYSSAL_FLOWERS);
+
+        tag(BlockTags.CLIMBABLE).add(ModBlocks.SWIRLING_VINES_PLANT.get());
+        tag(BlockTags.CLIMBABLE).add(ModBlocks.SWIRLING_VINES.get());
     }
 
     private static TagKey<Block> botaoTag = BlockTags.STONE_BUTTONS;

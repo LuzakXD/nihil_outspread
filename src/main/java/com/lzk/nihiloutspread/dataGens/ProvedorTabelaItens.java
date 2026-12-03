@@ -4,6 +4,7 @@ import java.util.Collections;
 
 import com.lzk.nihiloutspread.blockGens.*;
 import com.lzk.nihiloutspread.init.ModBlocks;
+import com.lzk.nihiloutspread.init.ModItems;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -64,6 +65,19 @@ public class ProvedorTabelaItens extends BlockLootSubProvider {
         dropSelf(ModBlocks.BLOODBARK_SAPLING.get());
         lootDaFamilia(ModBlocks.BLOODBARK_FAMILY, true);
         dropWhenSilkTouch(ModBlocks.BLOODSPINE.get());
+
+        dropWhenSilkTouch(ModBlocks.BUTTERFLY_GRASS.get());
+        dropWhenSilkTouch(ModBlocks.SWIRLING_GRASS.get());
+        dropWhenSilkTouch(ModBlocks.TWISTED_GRASS.get());
+        dropWhenSilkTouch(ModBlocks.SMALL_MILKY_SWIRL.get());
+
+        dropSelf(ModBlocks.MILKY_SWIRL.get());
+        dropSelf(ModBlocks.COLD_TOWER.get());
+        dropSelf(ModBlocks.PINK_RIBBON.get());
+        dropSelf(ModBlocks.RED_HEADS.get());
+
+        dropOther(ModBlocks.SWIRLING_VINES.get(), ModItems.SWIRLING_VINES.get());
+        dropOther(ModBlocks.SWIRLING_VINES_PLANT.get(), ModItems.SWIRLING_VINES.get());
     }
 
     private void lootDaFamilia(FamiliaPedra familia, boolean temBase) {
@@ -135,6 +149,10 @@ public class ProvedorTabelaItens extends BlockLootSubProvider {
 
         if (familia.liso != null) {
             dropSelf(familia.liso.get());
+        }
+
+        if (familia.musgoso != null) {
+            dropSelf(familia.musgoso.get());
         }
     }
 

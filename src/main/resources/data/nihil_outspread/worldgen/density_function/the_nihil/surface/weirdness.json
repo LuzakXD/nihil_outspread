@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:noise",
+  "noise": "nihil_outspread:surface/surface_weirdness",
+  "xz_scale": 0.5,
+  "y_scale": 0.0
+}

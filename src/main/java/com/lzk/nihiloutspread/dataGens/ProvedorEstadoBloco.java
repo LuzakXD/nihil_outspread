@@ -11,6 +11,7 @@ import com.lzk.nihiloutspread.init.ModItems;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -20,6 +21,8 @@ import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
+
 import java.util.Map;
 
 public class ProvedorEstadoBloco extends BlockStateProvider {
@@ -93,6 +96,20 @@ public class ProvedorEstadoBloco extends BlockStateProvider {
         itemModels().withExistingParent(ModItems.PIXIE_SPAWN_EGG.getId().getPath(),
                 mcLoc("item/template_spawn_egg"));
 
+        itemSimples(ModItems.NEXUS_BUCKET, "nexus_bucket");
+
+        plantaSimples(ModBlocks.BUTTERFLY_GRASS, "butterfly_grass", "abyss");
+        plantaSimples(ModBlocks.SWIRLING_GRASS, "swirling_grass", "abyss");
+        plantaSimples(ModBlocks.TWISTED_GRASS, "twisted_grass", "abyss");
+        plantaEspecialSimples(ModBlocks.SMALL_MILKY_SWIRL, "small_milky_swirl", "abyss");
+        plantaSimples(ModBlocks.MILKY_SWIRL, "milky_swirl", "abyss");
+        plantaSimples(ModBlocks.COLD_TOWER, "cold_tower", "abyss");
+        plantaSimples(ModBlocks.PINK_RIBBON, "pink_ribbon", "abyss");
+        plantaSimples(ModBlocks.RED_HEADS, "red_heads", "abyss");
+
+        plantaSimples(ModBlocks.SWIRLING_VINES_PLANT, "swirling_vines_plant", "abyss");
+        plantaSimples(ModBlocks.SWIRLING_VINES, "swirling_vines", "abyss");
+
     }
 
     private void blocoSimples(DeferredBlock<? extends Block> bloco, String Textura, String categoria) {
@@ -105,6 +122,14 @@ public class ProvedorEstadoBloco extends BlockStateProvider {
                     models().cubeAll(bloco.getId().getPath(), textura(bloco.getId().getPath(), categoria)));
             modeloItemPadrao(bloco);
         }
+
+    }
+
+    private void itemSimples(DeferredItem<? extends Item> item, String Textura) {
+        itemModels().singleTexture(item.getId().getPath(),
+                mcLoc("item/generated"),
+                "layer0",
+                texturaItem(Textura));
 
     }
 
@@ -135,7 +160,7 @@ public class ProvedorEstadoBloco extends BlockStateProvider {
     private void plantaGrandeSimples(DeferredBlock<? extends Block> bloco, String Textura, String categoria) {
 
         ModelFile modeloBloco = models()
-                .withExistingParent(bloco.getId().getPath(), modLoc("block/big_cross"))
+                .withExistingParent(bloco.getId().getPath(), modLoc("block/extras/big_cross"))
                 .texture("cross", textura(
                         Textura, categoria))
                 .renderType("cutout");
@@ -147,6 +172,23 @@ public class ProvedorEstadoBloco extends BlockStateProvider {
                 mcLoc("item/generated"),
                 "layer0",
                 texturaItem(Textura));
+    }
+
+    private void plantaEspecialSimples(DeferredBlock<? extends Block> bloco, String Textura, String categoria) {
+
+        ModelFile modeloBloco = models()
+                .withExistingParent(bloco.getId().getPath(), modLoc("block/extras/cross_crop"))
+                .texture("cross_crop", textura(
+                        Textura, categoria))
+                .renderType("cutout");
+
+        simpleBlock(bloco.get(), modeloBloco);
+
+        itemModels().singleTexture(
+                bloco.getId().getPath(),
+                mcLoc("item/generated"),
+                "layer0",
+                textura(Textura, categoria));
     }
 
     private ResourceLocation textura(String nome, String categoria) {
@@ -434,6 +476,26 @@ public class ProvedorEstadoBloco extends BlockStateProvider {
                     familia.nomeCompleto + "_bottom",
                     familia.nomeCompleto + "_bottom",
                     familia.variantesPedregoso,
+                    false, categoria);
+        }
+
+        // MUSGOSO
+        if (familia.musgoso != null) {
+            String nomeMusgoso = familia.musgoso.getId().getPath();
+            simpleBlock(familia.musgoso.get(),
+                    models().cubeBottomTop(
+                            nomeMusgoso,
+                            textura(nomeMusgoso, categoria),
+                            textura(familia.nomeCompleto + "_bottom", categoria),
+                            textura("abyssal_dead_moss", categoria)));
+            modeloItemPadrao(familia.musgoso);
+
+            gerarModelosVariantes(familia.musgoso,
+                    nomeMusgoso,
+                    familia.nomeCompleto + "_bottom",
+                    "abyssal_dead_moss",
+                    nomeMusgoso,
+                    familia.variantesMusgoso,
                     false, categoria);
         }
 

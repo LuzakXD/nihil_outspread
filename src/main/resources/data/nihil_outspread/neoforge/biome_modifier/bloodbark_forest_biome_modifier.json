@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "nihil_outspread:bloodbark_forest",
+  "features": "nihil_outspread:bloodbark_forest",
+  "step": "vegetal_decoration"
+}

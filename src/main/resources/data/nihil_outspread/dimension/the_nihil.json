@@ -1,0 +1,1415 @@
+{
+  "type": "nihil_outspread:the_nihil",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "nihil_outspread:nothingness",
+          "parameters": {
+            "temperature": [
+              -0.25,
+              0.25
+            ],
+            "humidity": [
+              -0.5,
+              0.5
+            ],
+            "continentalness": [
+              -1.66,
+              1.66
+            ],
+            "weirdness": [
+              -2,
+              2
+            ],
+            "erosion": [
+              -1,
+              0.8
+            ],
+            "depth": [
+              -0.75,
+              2
+            ],
+            "offset": 0.1
+          }
+        },
+        {
+          "biome": "nihil_outspread:where_the_sun_died",
+          "parameters": {
+            "temperature": [
+              -0.25,
+              0.25
+            ],
+            "humidity": [
+              -1,
+              -0.666
+            ],
+            "continentalness": [
+              -2,
+              0.666
+            ],
+            "weirdness": [
+              -2,
+              2
+            ],
+            "erosion": [
+              0,
+              0.4
+            ],
+            "depth": [
+              0.4,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "nihil_outspread:bloodbark_forest",
+          "parameters": {
+            "temperature": [
+              -0.25,
+              0.25
+            ],
+            "humidity": [
+              0,
+              0.75
+            ],
+            "continentalness": [
+              -1.5,
+              1.5
+            ],
+            "weirdness": [
+              -2,
+              2
+            ],
+            "erosion": [
+              -1,
+              1
+            ],
+            "depth": [
+              0.4,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "nihil_outspread:velvet_desert",
+          "parameters": {
+            "temperature": [
+              0.25,
+              1
+            ],
+            "humidity": [
+              -0.25,
+              0
+            ],
+            "continentalness": [
+              -2,
+              -0.5
+            ],
+            "weirdness": [
+              -1.5,
+              1.5
+            ],
+            "erosion": [
+              0,
+              2
+            ],
+            "depth": [
+              0.5,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "nihil_outspread:abyssal_barrens",
+          "parameters": {
+            "temperature": 0,
+            "humidity": [
+              -0.5,
+              0
+            ],
+            "continentalness": 0,
+            "weirdness": [
+              -1.5,
+              1
+            ],
+            "erosion": 0,
+            "depth": [
+              -2,
+              -0.5
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "nihil_outspread:abyssal_depths",
+          "parameters": {
+            "temperature": [
+              -0.25,
+              0.25
+            ],
+            "humidity": [
+              -0.25,
+              0.25
+            ],
+            "continentalness": 0,
+            "weirdness": [
+              -1.5,
+              1
+            ],
+            "erosion": 0,
+            "depth": [
+              -1.6,
+              -0.5
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "nihil_outspread:abyssal_field_of_milky_swirl",
+          "parameters": {
+            "temperature": 0,
+            "humidity": 0.75,
+            "continentalness": 0,
+            "weirdness": -2,
+            "erosion": 0,
+            "depth": -1.25,
+            "offset": 0.33
+          }
+        },
+        {
+          "biome": "nihil_outspread:abyssal_velvet_barrens",
+          "parameters": {
+            "temperature": 0.66,
+            "humidity": [
+              -0.25,
+              0.5
+            ],
+            "continentalness": 0,
+            "weirdness": [
+              -1.5,
+              2
+            ],
+            "erosion": 0,
+            "depth": [
+              -2,
+              -1
+            ],
+            "offset": 0.33
+          }
+        },
+        {
+          "biome": "nihil_outspread:abyssal_velvet_desert",
+          "parameters": {
+            "temperature": [
+              0.5,
+              1
+            ],
+            "humidity": -0.25,
+            "continentalness": 0,
+            "weirdness": [
+              -1.5,
+              2
+            ],
+            "erosion": 0,
+            "depth": [
+              -2,
+              -1
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "nihil_outspread:abyssal_velvet_oasis",
+          "parameters": {
+            "temperature": 0.75,
+            "humidity": [
+              -0.66,
+              -0.55
+            ],
+            "continentalness": 0,
+            "weirdness": [
+              -1.5,
+              2
+            ],
+            "erosion": 0,
+            "depth": [
+              -2,
+              -1
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "nihil_outspread:abyssal_snowy_depths",
+          "parameters": {
+            "temperature": [
+              -1,
+              -0.5
+            ],
+            "humidity": -0.25,
+            "continentalness": 0,
+            "weirdness": [
+              -1.5,
+              2
+            ],
+            "erosion": 0,
+            "depth": [
+              -1,
+              -0.5
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "nihil_outspread:abyssal_nyverin_woods",
+          "parameters": {
+            "temperature": [
+              -1,
+              -0.5
+            ],
+            "humidity": 0.1,
+            "continentalness": 0,
+            "weirdness": [
+              -1.5,
+              2
+            ],
+            "erosion": 0,
+            "depth": [
+              -1,
+              -0.5
+            ],
+            "offset": 0
+          }
+        }
+      ]
+    },
+    "settings": {
+      "name": "nihil_outspread:the_nihil",
+      "sea_level": 160,
+      "legacy_random_source": false,
+      "disable_mob_generation": false,
+      "aquifers_enabled": false,
+      "ore_veins_enabled": false,
+      "default_block": {
+        "Name": "nihil_outspread:nilight"
+      },
+      "default_fluid": {
+        "Name": "minecraft:air"
+      },
+      "spawn_target": [],
+      "noise": {
+        "min_y": -256,
+        "height": 768,
+        "size_horizontal": 1,
+        "size_vertical": 1
+      },
+      "noise_router": {
+        "barrier": 0,
+        "fluid_level_floodedness": 0,
+        "fluid_level_spread": 0,
+        "lava": 0,
+        "temperature": {
+          "type": "minecraft:range_choice",
+          "input": "minecraft:y",
+          "min_inclusive": -256,
+          "max_exclusive": 32,
+          "when_in_range": {
+            "type": "minecraft:shifted_noise",
+            "noise": "minecraft:temperature",
+            "xz_scale": 0.666,
+            "y_scale": 0.1,
+            "shift_x": "minecraft:shift_x",
+            "shift_y": 0.1,
+            "shift_z": "minecraft:shift_z"
+          },
+          "when_out_of_range": {
+            "type": "minecraft:shifted_noise",
+            "noise": "minecraft:temperature",
+            "xz_scale": 1,
+            "y_scale": 0,
+            "shift_x": "minecraft:shift_x",
+            "shift_y": 0,
+            "shift_z": "minecraft:shift_z"
+          }
+        },
+        "vegetation": {
+          "type": "minecraft:range_choice",
+          "input": "minecraft:y",
+          "min_inclusive": -256,
+          "max_exclusive": 32,
+          "when_in_range": {
+            "type": "minecraft:shifted_noise",
+            "noise": "minecraft:vegetation",
+            "xz_scale": 1,
+            "y_scale": 0.1,
+            "shift_x": "minecraft:shift_x",
+            "shift_y": 0.1,
+            "shift_z": "minecraft:shift_z"
+          },
+          "when_out_of_range": {
+            "type": "minecraft:shifted_noise",
+            "noise": "minecraft:vegetation",
+            "xz_scale": 1,
+            "y_scale": 0,
+            "shift_x": "minecraft:shift_x",
+            "shift_y": 0,
+            "shift_z": "minecraft:shift_z"
+          }
+        },
+        "continents": {
+          "type": "minecraft:range_choice",
+          "input": "minecraft:y",
+          "min_inclusive": -256,
+          "max_exclusive": 32,
+          "when_in_range": 0,
+          "when_out_of_range": "nihil_outspread:the_nihil/surface/erosion_blend"
+        },
+        "erosion": {
+          "type": "minecraft:range_choice",
+          "input": "minecraft:y",
+          "min_inclusive": -256,
+          "max_exclusive": 32,
+          "when_in_range": 0,
+          "when_out_of_range": {
+            "type": "minecraft:add",
+            "argument1": {
+              "type": "minecraft:mul",
+              "argument1": {
+                "type": "minecraft:spline",
+                "spline": {
+                  "coordinate": "nihil_outspread:the_nihil/surface/erosion",
+                  "points": [
+                    {
+                      "location": -1.0,
+                      "value": 1.6,
+                      "derivative": 0.5
+                    },
+                    {
+                      "location": -0.35,
+                      "value": 0.5,
+                      "derivative": 0.5
+                    },
+                    {
+                      "location": -0.18,
+                      "value": 0.0,
+                      "derivative": 1.0
+                    },
+                    {
+                      "location": 0.2,
+                      "value": 0.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 0.7,
+                      "value": 0.1,
+                      "derivative": 0.3
+                    },
+                    {
+                      "location": 1.0,
+                      "value": 0.3,
+                      "derivative": 0.3
+                    }
+                  ]
+                }
+              },
+              "argument2": {
+                "type": "minecraft:spline",
+                "spline": {
+                  "coordinate": "nihil_outspread:the_nihil/surface/erosion_blend",
+                  "points": [
+                    {
+                      "location": -2.0,
+                      "value": 1.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": -0.75,
+                      "value": 0.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 2.0,
+                      "value": 0.0,
+                      "derivative": 0.0
+                    }
+                  ]
+                }
+              }
+            },
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": {
+                "type": "minecraft:spline",
+                "spline": {
+                  "coordinate": "nihil_outspread:the_nihil/surface/erosion_crazy",
+                  "points": [
+                    {
+                      "location": -1.0,
+                      "value": 1.6,
+                      "derivative": 0.5
+                    },
+                    {
+                      "location": -0.35,
+                      "value": 0.5,
+                      "derivative": 0.5
+                    },
+                    {
+                      "location": -0.18,
+                      "value": 0.0,
+                      "derivative": 1.0
+                    },
+                    {
+                      "location": 0.2,
+                      "value": 0.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 0.7,
+                      "value": 0.1,
+                      "derivative": 0.3
+                    },
+                    {
+                      "location": 1.0,
+                      "value": 0.3,
+                      "derivative": 0.3
+                    }
+                  ]
+                }
+              },
+              "argument2": {
+                "type": "minecraft:spline",
+                "spline": {
+                  "coordinate": "nihil_outspread:the_nihil/surface/erosion_blend",
+                  "points": [
+                    {
+                      "location": -2.0,
+                      "value": 0.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 0.75,
+                      "value": 0.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 2.0,
+                      "value": 1.0,
+                      "derivative": 0.0
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "depth": {
+          "type": "minecraft:y_clamped_gradient",
+          "from_y": -256,
+          "to_y": 512,
+          "from_value": -2,
+          "to_value": 2
+        },
+        "ridges": {
+          "type": "minecraft:range_choice",
+          "input": "minecraft:y",
+          "min_inclusive": -256,
+          "max_exclusive": 32,
+          "when_in_range": "nihil_outspread:the_nihil/weirdness_noise",
+          "when_out_of_range": "nihil_outspread:the_nihil/surface/weirdness"
+        },
+        "initial_density_without_jaggedness": 0.0,
+        "final_density": "nihil_outspread:the_nihil/the_nihil",
+        "vein_toggle": 0,
+        "vein_ridged": 0,
+        "vein_gap": 0
+      },
+      "surface_rule": {
+        "type": "minecraft:sequence",
+        "sequence": [
+          {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:vertical_gradient",
+              "random_name": "minecraft:bedrock_floor",
+              "true_at_and_below": {
+                "above_bottom": 0
+              },
+              "false_at_and_above": {
+                "above_bottom": 5
+              }
+            },
+            "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+                "Name": "minecraft:bedrock"
+              }
+            }
+          },
+          {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:biome",
+              "biome_is": [
+                "nihil_outspread:abyssal_velvet_desert",
+                "nihil_outspread:abyssal_velvet_oasis",
+                "nihil_outspread:abyssal_velvet_barrens",
+                "nihil_outspread:velvet_desert"
+              ]
+            },
+            "then_run": {
+              "type": "nihil_outspread:striped",
+              "from_y": -255,
+              "to_y": 512,
+              "band_height": 3,
+              "gap": 6,
+              "block": {
+                "Name": "nihil_outspread:cottonite"
+              }
+            }
+          },
+          {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:not",
+              "invert": {
+                "type": "minecraft:y_above",
+                "anchor": {
+                  "absolute": 32
+                },
+                "surface_depth_multiplier": 0,
+                "add_stone_depth": false
+              }
+            },
+            "then_run": {
+              "type": "minecraft:sequence",
+              "sequence": [
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_depths"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 0,
+                      "surface_type": "floor",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:abyssal_moss_block"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_depths"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 1,
+                      "surface_type": "floor",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:abyssal_mossy_stone",
+                        "Properties": {
+                          "vertical_direction": "up"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_depths"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 0,
+                      "surface_type": "ceiling",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:abyssal_moss_block"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_depths"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 1,
+                      "surface_type": "ceiling",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:abyssal_mossy_stone",
+                        "Properties": {
+                          "vertical_direction": "down"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:nothingness"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 0,
+                      "surface_type": "floor",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:nihil_grass_block"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:nothingness"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 0,
+                      "surface_type": "floor",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:nilight"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:nothingness"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 1,
+                      "surface_type": "ceiling",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:nilight"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_snowy_depths"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 0,
+                      "surface_type": "floor",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "minecraft:snow_block"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_snowy_depths"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 1,
+                      "surface_type": "floor",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:abyssal_stone",
+                        "Properties": {
+                          "snowy": "true"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_snowy_depths"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 0,
+                      "surface_type": "ceiling",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:abyssal_stone"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_snowy_depths"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 1,
+                      "surface_type": "ceiling",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:abyssal_stone"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_nyverin_woods"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 0,
+                      "surface_type": "floor",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "minecraft:snow_block"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_nyverin_woods"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 1,
+                      "surface_type": "floor",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:abyssal_stone",
+                        "Properties": {
+                          "snowy": "true"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_nyverin_woods"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 0,
+                      "surface_type": "ceiling",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:abyssal_stone"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_nyverin_woods"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 1,
+                      "surface_type": "ceiling",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:abyssal_stone"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_field_of_milky_swirl"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 0,
+                      "surface_type": "floor",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:abyssal_moss_block"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_field_of_milky_swirl"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 1,
+                      "surface_type": "floor",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:abyssal_mossy_stone",
+                        "Properties": {
+                          "vertical_direction": "up"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_field_of_milky_swirl"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 0,
+                      "surface_type": "ceiling",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:abyssal_moss_block"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_field_of_milky_swirl"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 1,
+                      "surface_type": "ceiling",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:abyssal_mossy_stone",
+                        "Properties": {
+                          "vertical_direction": "down"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_velvet_desert"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 0,
+                      "surface_type": "floor",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:velvet_sand"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_velvet_desert"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 1,
+                      "surface_type": "floor",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:velvestone"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_velvet_barrens"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 0,
+                      "surface_type": "floor",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:velvestone"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_velvet_oasis"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 0,
+                      "surface_type": "floor",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:mossy_velvestone"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:vertical_gradient",
+                    "random_name": "minecraft:deepslate",
+                    "true_at_and_below": {
+                      "absolute": 0
+                    },
+                    "false_at_and_above": {
+                      "absolute": 32
+                    }
+                  },
+                  "then_run": {
+                    "type": "minecraft:sequence",
+                    "sequence": [
+                      {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:biome",
+                          "biome_is": [
+                            "nihil_outspread:velvet_desert",
+                            "nihil_outspread:abyssal_velvet_desert",
+                            "nihil_outspread:abyssal_velvet_oasis",
+                            "nihil_outspread:abyssal_velvet_barrens"
+                          ]
+                        },
+                        "then_run": {
+                          "type": "minecraft:block",
+                          "result_state": {
+                            "Name": "nihil_outspread:cobbled_velvestone"
+                          }
+                        }
+                      },
+                      {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:biome",
+                          "biome_is": [
+                            "nihil_outspread:nothingness"
+                          ]
+                        },
+                        "then_run": {
+                          "type": "minecraft:block",
+                          "result_state": {
+                            "Name": "nihil_outspread:nilight"
+                          }
+                        }
+                      },
+                      {
+                        "type": "minecraft:block",
+                        "result_state": {
+                          "Name": "nihil_outspread:abyssal_stone"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:y_above",
+              "anchor": {
+                "absolute": 32
+              },
+              "surface_depth_multiplier": 0,
+              "add_stone_depth": false
+            },
+            "then_run": {
+              "type": "minecraft:sequence",
+              "sequence": [
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:velvet_desert"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 0,
+                      "surface_type": "floor",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:velvet_sand"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:velvet_desert"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 1,
+                      "surface_type": "floor",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:velvestone"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:velvet_desert"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:block",
+                    "result_state": {
+                      "Name": "nihil_outspread:velvestone"
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:where_the_sun_died"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 0,
+                      "surface_type": "floor",
+                      "add_surface_depth": true,
+                      "secondary_depth_range": 7
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:nilight"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:stone_depth",
+                    "offset": 0,
+                    "surface_type": "floor",
+                    "add_surface_depth": false,
+                    "secondary_depth_range": 0
+                  },
+                  "then_run": {
+                    "type": "minecraft:block",
+                    "result_state": {
+                      "Name": "nihil_outspread:nihil_grass_block"
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:stone_depth",
+                    "offset": 0,
+                    "surface_type": "floor",
+                    "add_surface_depth": true,
+                    "secondary_depth_range": 6
+                  },
+                  "then_run": {
+                    "type": "minecraft:block",
+                    "result_state": {
+                      "Name": "nihil_outspread:nihil_dirt"
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:stone_depth",
+                    "offset": 0,
+                    "surface_type": "floor",
+                    "add_surface_depth": true,
+                    "secondary_depth_range": 7
+                  },
+                  "then_run": {
+                    "type": "minecraft:block",
+                    "result_state": {
+                      "Name": "nihil_outspread:nilight",
+                      "Properties": {
+                        "dirty": "true"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:block",
+                  "result_state": {
+                    "Name": "nihil_outspread:nilight",
+                    "Properties": {
+                      "dirty": "false"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

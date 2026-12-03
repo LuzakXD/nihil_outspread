@@ -22,6 +22,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ColorRGBA;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -68,6 +69,8 @@ public class ModBlocks {
         public static final FamiliaAreia VELVESTONE_FAMILY;
         public static final DeferredBlock<Block> COTTONITE;
         public static final FamiliaPedra COTTONITE_FAMILY;
+
+        public static final DeferredBlock<NexusBlock> NEXUS;
 
         static {
 
@@ -421,6 +424,10 @@ public class ModBlocks {
                                                                 TipoVariante.ESCADA,
                                                                 TipoVariante.LAJE,
                                                                 TipoVariante.MURO),
+                                                TipoMaterial.MUSGOSO,
+                                                Set.of(
+                                                                TipoVariante.ESCADA,
+                                                                TipoVariante.LAJE),
                                                 TipoMaterial.CORTADO,
                                                 Set.of(
                                                                 TipoVariante.ESCADA),
@@ -465,6 +472,8 @@ public class ModBlocks {
                                                                 TipoVariante.LAJE,
                                                                 TipoVariante.MURO)));
 
+                NEXUS = BLOCKS.register("nexus", NexusBlock::new);
+
         }
 
         // Abyss
@@ -476,6 +485,19 @@ public class ModBlocks {
         public static final DeferredBlock<Block> ABYSSAL_STONE;
         public static final DeferredBlock<Block> ABYSSAL_MOSSY_STONE;
         public static final FamiliaPedra ABYSSAL_STONE_FAMILY;
+
+        public static final DeferredBlock<AbyssBushesBlock> BUTTERFLY_GRASS;
+        public static final DeferredBlock<AbyssBushesBlock> SWIRLING_GRASS;
+        public static final DeferredBlock<AbyssBushesBlock> TWISTED_GRASS;
+        public static final DeferredBlock<AbyssBushesBlock> SMALL_MILKY_SWIRL;
+
+        public static final DeferredBlock<AbyssFlowersBlock> COLD_TOWER;
+        public static final DeferredBlock<AbyssFlowersBlock> PINK_RIBBON;
+        public static final DeferredBlock<AbyssFlowersBlock> RED_HEADS;
+        public static final DeferredBlock<AbyssFlowersBlock> MILKY_SWIRL;
+
+        public static final DeferredBlock<SwirlingVinesBlock> SWIRLING_VINES;
+        public static final DeferredBlock<SwirlingVinesPlantBlock> SWIRLING_VINES_PLANT;
 
         static {
                 ABYSSAL_MOSS_BLOCK = registrarBlocoItem("abyssal_moss_block",
@@ -562,6 +584,136 @@ public class ModBlocks {
                                                                 TipoVariante.MURO,
                                                                 TipoVariante.PLACAPRESSAO,
                                                                 TipoVariante.BOTAO)));
+
+                BUTTERFLY_GRASS = registrarBlocoItem(
+                                "butterfly_grass",
+                                () -> new AbyssBushesBlock(
+                                                BlockBehaviour.Properties.of()
+                                                                .mapColor(MapColor.PLANT)
+                                                                .replaceable()
+                                                                .noCollission()
+                                                                .instabreak()
+                                                                .sound(SoundType.MOSS)
+                                                                .offsetType(OffsetType.XZ)
+                                                                .ignitedByLava()
+                                                                .pushReaction(PushReaction.DESTROY)));
+
+                SWIRLING_GRASS = registrarBlocoItem(
+                                "swirling_grass",
+                                () -> new AbyssBushesBlock(
+                                                BlockBehaviour.Properties.of()
+                                                                .mapColor(MapColor.PLANT)
+                                                                .replaceable()
+                                                                .noCollission()
+                                                                .instabreak()
+                                                                .sound(SoundType.MOSS)
+                                                                .offsetType(OffsetType.XZ)
+                                                                .ignitedByLava()
+                                                                .pushReaction(PushReaction.DESTROY)));
+
+                TWISTED_GRASS = registrarBlocoItem(
+                                "twisted_grass",
+                                () -> new AbyssBushesBlock(
+                                                BlockBehaviour.Properties
+                                                                .of()
+                                                                .mapColor(MapColor.PLANT)
+                                                                .replaceable()
+                                                                .noCollission()
+                                                                .instabreak()
+                                                                .sound(SoundType.MOSS)
+                                                                .offsetType(OffsetType.XZ)
+                                                                .ignitedByLava()
+                                                                .pushReaction(PushReaction.DESTROY)));
+
+                SMALL_MILKY_SWIRL = registrarBlocoItem(
+                                "small_milky_swirl",
+                                () -> new AbyssBushesBlock(
+                                                BlockBehaviour.Properties.of()
+                                                                .mapColor(MapColor.PLANT)
+                                                                .replaceable()
+                                                                .noCollission()
+                                                                .instabreak()
+                                                                .sound(SoundType.MOSS)
+                                                                .offsetType(OffsetType.XZ)
+                                                                .ignitedByLava()
+                                                                .pushReaction(PushReaction.DESTROY)));
+
+                COLD_TOWER = registrarBlocoItem(
+                                "cold_tower",
+                                () -> new AbyssFlowersBlock(
+                                                MobEffects.MOVEMENT_SLOWDOWN,
+                                                5,
+                                                BlockBehaviour.Properties.of()
+                                                                .mapColor(MapColor.PLANT)
+                                                                .replaceable()
+                                                                .noCollission()
+                                                                .instabreak()
+                                                                .sound(SoundType.MOSS)
+                                                                .offsetType(OffsetType.XZ)
+                                                                .ignitedByLava()
+                                                                .pushReaction(PushReaction.DESTROY)));
+
+                PINK_RIBBON = registrarBlocoItem(
+                                "pink_ribbon",
+                                () -> new AbyssFlowersBlock(
+                                                MobEffects.CONFUSION,
+                                                2,
+                                                BlockBehaviour.Properties.of()
+                                                                .mapColor(MapColor.PLANT)
+                                                                .replaceable()
+                                                                .noCollission()
+                                                                .instabreak()
+                                                                .sound(SoundType.MOSS)
+                                                                .offsetType(OffsetType.XZ)
+                                                                .ignitedByLava()
+                                                                .pushReaction(PushReaction.DESTROY)));
+
+                RED_HEADS = registrarBlocoItem(
+                                "red_heads",
+                                () -> new AbyssFlowersBlock(
+                                                MobEffects.WITHER,
+                                                8,
+                                                BlockBehaviour.Properties.of()
+                                                                .mapColor(MapColor.PLANT)
+                                                                .replaceable()
+                                                                .noCollission()
+                                                                .instabreak()
+                                                                .sound(SoundType.MOSS)
+                                                                .offsetType(OffsetType.XZ)
+                                                                .ignitedByLava()
+                                                                .pushReaction(PushReaction.DESTROY)));
+
+                MILKY_SWIRL = registrarBlocoItem(
+                                "milky_swirl",
+                                () -> new AbyssFlowersBlock(
+                                                MobEffects.MOVEMENT_SPEED,
+                                                5,
+                                                BlockBehaviour.Properties.of()
+                                                                .mapColor(MapColor.PLANT)
+                                                                .replaceable()
+                                                                .noCollission()
+                                                                .instabreak()
+                                                                .sound(SoundType.MOSS)
+                                                                .offsetType(OffsetType.XZ)
+                                                                .ignitedByLava()
+                                                                .pushReaction(PushReaction.DESTROY)));
+
+                SWIRLING_VINES = BLOCKS.register("swirling_vines",
+                                () -> new SwirlingVinesBlock(BlockBehaviour.Properties.of()
+                                                .mapColor(MapColor.PLANT)
+                                                .sound(SoundType.MOSS)
+                                                .instabreak()
+                                                .noCollission()
+                                                .pushReaction(PushReaction.DESTROY)));
+
+                SWIRLING_VINES_PLANT = BLOCKS.register("swirling_vines_plant",
+                                () -> new SwirlingVinesPlantBlock(BlockBehaviour.Properties.of()
+                                                .mapColor(MapColor.PLANT)
+                                                .sound(SoundType.MOSS)
+                                                .instabreak()
+                                                .noCollission()
+                                                .pushReaction(PushReaction.DESTROY)));
+
         }
 
         // Glacier

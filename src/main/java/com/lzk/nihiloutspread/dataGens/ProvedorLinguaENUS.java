@@ -70,8 +70,22 @@ public class ProvedorLinguaENUS extends LanguageProvider {
         add("subtitles.nihil_outspread.honey_gate_click", "Honey redstone gate click");
 
         addEntityType(ModEntities.MURKLET, "Murklet");
+        addEntityType(ModEntities.PIXIE, "Pixie");
+
         addItem(ModItems.MURKLET_SPAWN_EGG, "Murklet Spawn Egg");
         addItem(ModItems.PIXIE_SPAWN_EGG, "Pixie Spawn Egg");
+
+        addBlock(ModBlocks.BUTTERFLY_GRASS, "Butterfly Grass");
+        addBlock(ModBlocks.SWIRLING_GRASS, "Swirling Grass");
+        addBlock(ModBlocks.TWISTED_GRASS, "Twisted Grass");
+        addBlock(ModBlocks.SMALL_MILKY_SWIRL, "Small Milky Swirl");
+        addBlock(ModBlocks.MILKY_SWIRL, "Milky Swirl");
+        addBlock(ModBlocks.COLD_TOWER, "Cold Tower");
+        addBlock(ModBlocks.PINK_RIBBON, "Pink Ribbon");
+        addBlock(ModBlocks.RED_HEADS, "Red Heads");
+
+        addItem(ModItems.SWIRLING_VINES, "Swirling Vines");
+        addBlock(ModBlocks.SWIRLING_VINES_PLANT, "Swirling Vines Plant");
     }
 
     private void traduzirFamilia(FamiliaPedra familia, String nomeMaterial, boolean temBase) {
@@ -189,6 +203,7 @@ public class ProvedorLinguaENUS extends LanguageProvider {
         return switch (tipo) {
             case BASE -> nomeMaterial;
             case PEDREGOSO -> "Cobbled " + nomeMaterial;
+            case MUSGOSO -> "Mossy " + nomeMaterial;
             case LISO -> "Smooth " + nomeMaterial;
             case CORTADO -> "Cut " + nomeMaterial;
             case POLIDO -> "Polished " + nomeMaterial;
@@ -210,6 +225,7 @@ public class ProvedorLinguaENUS extends LanguageProvider {
         return switch (tipo) {
             case BASE -> nomeMaterial;
             case PEDREGOSO -> "Cobbled " + nomeMaterial;
+            case MUSGOSO -> "Mossy " + nomeMaterial;
             case LISO -> "Smooth " + nomeMaterial;
             case CORTADO -> "Cut " + nomeMaterial;
             case POLIDO -> "Polished " + nomeMaterial;

@@ -20,6 +20,9 @@ public class FamiliaAreia extends FamiliaAbstrata {
     public final DeferredBlock<Block> liso;
     public final Variantes variantesLiso;
 
+    public final DeferredBlock<Block> musgoso;
+    public final Variantes variantesMusgoso;
+
     public final DeferredBlock<Block> pedregoso;
     public final Variantes variantesPedregoso;
 
@@ -39,6 +42,16 @@ public class FamiliaAreia extends FamiliaAbstrata {
                 : registrarVariantes(
                         TipoMaterial.BASE, nomeBase,
                         false, base, props, vBase);
+
+        if (composicao.containsKey(TipoMaterial.MUSGOSO)) {
+            Set<TipoVariante> vMusgoso = composicao.get(TipoMaterial.MUSGOSO);
+            this.musgoso = registrarMaterial(TipoMaterial.MUSGOSO, "mossy_" + nomeBase, props);
+            this.variantesMusgoso = registrarVariantes(TipoMaterial.MUSGOSO, "mossy_" + nomeBase,
+                    false, musgoso, props, vMusgoso);
+        } else {
+            this.musgoso = null;
+            this.variantesMusgoso = null;
+        }
 
         if (composicao.containsKey(TipoMaterial.PEDREGOSO)) {
             Set<TipoVariante> vPedregoso = composicao.get(TipoMaterial.PEDREGOSO);

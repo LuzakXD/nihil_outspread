@@ -23,19 +23,6 @@ public class ModCreativeTabs {
                                         .icon(() -> new ItemStack(ModBlocks.NIHIL_GRASS_BLOCK.get()))
                                         .displayItems((parameters, output) -> {
 
-                                                output.accept(ModBlocks.NIHIL_GRASS_BLOCK.get());
-                                                output.accept(ModBlocks.CHECKER_GRASS_BLOCK.get());
-                                                output.accept(ModBlocks.NIHIL_DIRT.get());
-
-                                                output.accept(ModBlocks.NIHIL_BUSH.get());
-                                                output.accept(ModBlocks.NIHIL_FERN.get());
-                                                output.accept(ModBlocks.NIHIL_HERB.get());
-                                                output.accept(ModBlocks.NIHIL_PETALS.get());
-
-                                                output.accept(ModBlocks.NIHIL_SPROUT.get());
-
-                                                output.accept(ModBlocks.DREAD_SPROUT.get());
-
                                                 for (Item item : ModBlocks.SPIRAL_FAMILY
                                                                 .devolverItens(TipoFamilia.MADEIRA, true)) {
                                                         output.accept(item);
@@ -94,6 +81,9 @@ public class ModCreativeTabs {
                                                 output.accept(ModBlocks.NIHIL_SPROUT.get());
                                                 output.accept(ModBlocks.DREAD_SPROUT.get());
 
+                                                output.accept(ModBlocks.BLOODBARK_SAPLING.get());
+                                                output.accept(ModBlocks.BLOODSPINE.get());
+
                                                 output.accept(ModBlocks.NILIGHT.get());
 
                                                 output.accept(ModBlocks.GRAPHITE.get());
@@ -131,6 +121,18 @@ public class ModCreativeTabs {
                                                                 .devolverItens(TipoFamilia.PEDRA, true)) {
                                                         output.accept(item);
                                                 }
+
+                                                output.accept(ModBlocks.BUTTERFLY_GRASS.get());
+                                                output.accept(ModBlocks.SWIRLING_GRASS.get());
+                                                output.accept(ModBlocks.TWISTED_GRASS.get());
+
+                                                output.accept(ModBlocks.MILKY_SWIRL.get());
+                                                output.accept(ModBlocks.SMALL_MILKY_SWIRL.get());
+                                                output.accept(ModItems.SWIRLING_VINES.get());
+
+                                                output.accept(ModBlocks.COLD_TOWER.get());
+                                                output.accept(ModBlocks.PINK_RIBBON.get());
+                                                output.accept(ModBlocks.RED_HEADS.get());
 
                                         }).build());
 

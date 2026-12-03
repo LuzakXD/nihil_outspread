@@ -4,7 +4,9 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "BlockStatePropertiesMixin",
-    "LeavesBlockMixin"
+    "LeavesBlockMixin",
+    "NoiseBasedChunkGeneratorMixin",
+    "NexusFluidUvMixin"
   ],
   "injectors": {
     "defaultRequire": 1

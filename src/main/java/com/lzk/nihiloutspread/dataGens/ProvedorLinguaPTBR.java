@@ -4,6 +4,7 @@ import com.lzk.nihiloutspread.NihilOutspread;
 import com.lzk.nihiloutspread.blockGens.*;
 import com.lzk.nihiloutspread.init.ModBlocks;
 import com.lzk.nihiloutspread.init.ModEntities;
+import com.lzk.nihiloutspread.init.ModItems;
 
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
@@ -67,6 +68,20 @@ public class ProvedorLinguaPTBR extends LanguageProvider {
         add("subtitles.nihil_outspread.honey_gate_click", "Porta de redstone de mel acionada");
 
         addEntityType(ModEntities.MURKLET, "Murklet");
+        addEntityType(ModEntities.PIXIE, "Pixie");
+
+        addBlock(ModBlocks.BUTTERFLY_GRASS, "Grama Borboleta");
+        addBlock(ModBlocks.SWIRLING_GRASS, "Grama Giratória");
+        addBlock(ModBlocks.TWISTED_GRASS, "Grama Torcida");
+        addBlock(ModBlocks.SMALL_MILKY_SWIRL, "Espiraláctea Pequena");
+        addBlock(ModBlocks.MILKY_SWIRL, "Espiraláctea");
+        addBlock(ModBlocks.COLD_TOWER, "Torre Fria");
+        addBlock(ModBlocks.PINK_RIBBON, "Laço Rosa");
+        addBlock(ModBlocks.RED_HEADS, "Cabeças Vermelhas");
+
+        addItem(ModItems.SWIRLING_VINES, "Trepadeiras Giratórias");
+        addBlock(ModBlocks.SWIRLING_VINES_PLANT, "Trepadeiras Giratórias");
+
     }
 
     private void traduzirFamilia(FamiliaPedra familia, String nomeMaterial, Genero genero, boolean temBase) {
@@ -197,6 +212,7 @@ public class ProvedorLinguaPTBR extends LanguageProvider {
         return switch (tipo) {
             case BASE -> nomeMaterial;
             case PEDREGOSO -> "Pedregulho de " + nomeMaterial;
+            case MUSGOSO -> nomeMaterial + " Musgos" + p;
             case LISO -> nomeMaterial + " Lis" + p;
             case CORTADO -> nomeMaterial + " Lapidad" + p;
             case POLIDO -> nomeMaterial + " Polid" + p;
@@ -218,6 +234,7 @@ public class ProvedorLinguaPTBR extends LanguageProvider {
         return switch (tipo) {
             case BASE -> nomeMaterial + " Talhad" + p;
             case PEDREGOSO -> "Pedregulho de " + nomeMaterial + " Talhado";
+            case MUSGOSO -> nomeMaterial + " Musgos" + p + " Talhad" + p;
             case LISO -> nomeMaterial + " Lis" + p;
             case CORTADO -> nomeMaterial + " Lapidad" + p;
             case POLIDO -> nomeMaterial + " Polid" + p + " Talhad" + p;
@@ -239,6 +256,7 @@ public class ProvedorLinguaPTBR extends LanguageProvider {
         return switch (tipo) {
             case BASE -> nomeMaterial + " Rachad" + p;
             case PEDREGOSO -> "Pedregulho de " + nomeMaterial + " Rachado";
+            case MUSGOSO -> nomeMaterial + " Musgos" + p + " Rachad" + p;
             case LISO -> nomeMaterial + " Lis" + p;
             case CORTADO -> nomeMaterial + " Lapidad" + p;
             case POLIDO -> nomeMaterial + " Polid" + p + " Rachad" + p;
@@ -257,6 +275,7 @@ public class ProvedorLinguaPTBR extends LanguageProvider {
         return switch (tipo) {
             case BASE -> null;
             case PEDREGOSO -> null;
+            case MUSGOSO -> null;
             case LISO -> null;
             case CORTADO -> null;
             case POLIDO -> null;

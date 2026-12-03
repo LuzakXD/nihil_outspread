@@ -47,5 +47,20 @@ public class ModTags {
                                 ResourceLocation.fromNamespaceAndPath(NihilOutspread.MODID,
                                                 "longer_leaves_distance"));
 
+                public static final TagKey<Block> ABYSSAL_BUSHES_MAY_PLACE_ON = TagKey.create(
+                                Registries.BLOCK,
+                                ResourceLocation.fromNamespaceAndPath(NihilOutspread.MODID,
+                                                "abyssal_bushes_may_place_on"));
+
+                public static final TagKey<Block> ABYSSAL_BUSHES = TagKey.create(
+                                Registries.BLOCK,
+                                ResourceLocation.fromNamespaceAndPath(NihilOutspread.MODID,
+                                                "abyssal_bushes"));
+
+                public static final TagKey<Block> ABYSSAL_FLOWERS = TagKey.create(
+                                Registries.BLOCK,
+                                ResourceLocation.fromNamespaceAndPath(NihilOutspread.MODID,
+                                                "abyssal_flowers"));
+
         }
 }

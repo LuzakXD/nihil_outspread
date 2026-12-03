@@ -14,7 +14,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ModFeatures {
 
-        public static final DeferredRegister<Feature<?>> REGISTRY = DeferredRegister.create(Registries.FEATURE,
+        public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE,
                         NihilOutspread.MODID);
 
         public static final DeferredRegister<FoliagePlacerType<?>> FOLIAGE_PLACERS = DeferredRegister
