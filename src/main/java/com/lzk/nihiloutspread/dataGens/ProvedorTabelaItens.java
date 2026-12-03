@@ -60,6 +60,10 @@ public class ProvedorTabelaItens extends BlockLootSubProvider {
 
         lootDaFamilia(ModBlocks.NYVERIN_FAMILY, true);
         lootDaFamilia(ModBlocks.SPIRAL_FAMILY, true);
+
+        dropSelf(ModBlocks.BLOODBARK_SAPLING.get());
+        lootDaFamilia(ModBlocks.BLOODBARK_FAMILY, true);
+        dropWhenSilkTouch(ModBlocks.BLOODSPINE.get());
     }
 
     private void lootDaFamilia(FamiliaPedra familia, boolean temBase) {

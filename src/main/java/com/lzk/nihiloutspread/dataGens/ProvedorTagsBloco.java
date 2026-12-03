@@ -38,6 +38,7 @@ public class ProvedorTagsBloco extends BlockTagsProvider {
 
         tagVariantes(ModBlocks.NYVERIN_FAMILY);
         tagVariantes(ModBlocks.SPIRAL_FAMILY);
+        tagVariantes(ModBlocks.BLOODBARK_FAMILY);
 
         tag(ModTags.Blocks.CORRUPTIBLE_TO_NIHIL_GRASS).add(
                 ModBlocks.NIHIL_DIRT.get(),
@@ -58,7 +59,8 @@ public class ProvedorTagsBloco extends BlockTagsProvider {
                 ModBlocks.NIHIL_HERB.get(),
                 ModBlocks.NIHIL_SPROUT.get(),
                 ModBlocks.DREAD_SPROUT.get(),
-                ModBlocks.NIHIL_PETALS.get());
+                ModBlocks.NIHIL_PETALS.get(),
+                ModBlocks.BLOODSPINE.get());
 
         tag(ModTags.Blocks.BASE_STONE_NIHIL).add(
                 ModBlocks.NILIGHT.get(),
@@ -82,6 +84,11 @@ public class ProvedorTagsBloco extends BlockTagsProvider {
         tag(BlockTags.REPLACEABLE).addTag(ModTags.Blocks.NIHIL_BUSHES);
         tag(BlockTags.ENCHANTMENT_POWER_TRANSMITTER).addTag(ModTags.Blocks.NIHIL_BUSHES);
         tag(BlockTags.SWORD_EFFICIENT).addTag(ModTags.Blocks.NIHIL_BUSHES);
+        tag(BlockTags.MINEABLE_WITH_HOE).addTag(ModTags.Blocks.NIHIL_BUSHES);
+
+        tag(ModTags.Blocks.LONGER_LEAVES).add(
+                ModBlocks.BLOODBARK_FAMILY.folha.get(),
+                ModBlocks.SPIRAL_FAMILY.folha.get());
 
     }
 

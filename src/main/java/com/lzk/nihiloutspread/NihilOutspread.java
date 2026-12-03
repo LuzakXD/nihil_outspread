@@ -49,6 +49,8 @@ public class NihilOutspread {
         ModCreativeTabs.CREATIVE_MODE_TABS.register(modEventBus);
         ModSounds.SOUND_EVENTS.register(modEventBus);
         ModEntities.ENTITY_TYPE.register(modEventBus);
+        ModFeatures.REGISTRY.register(modEventBus);
+        ModFeatures.FOLIAGE_PLACERS.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class

@@ -42,5 +42,10 @@ public class ModTags {
                                 ResourceLocation.fromNamespaceAndPath(NihilOutspread.MODID,
                                                 "base_stone_nihil"));
 
+                public static final TagKey<Block> LONGER_LEAVES = TagKey.create(
+                                Registries.BLOCK,
+                                ResourceLocation.fromNamespaceAndPath(NihilOutspread.MODID,
+                                                "longer_leaves_distance"));
+
         }
 }

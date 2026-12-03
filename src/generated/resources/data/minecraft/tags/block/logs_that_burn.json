@@ -7,6 +7,10 @@
     "nihil_outspread:spiral_log",
     "nihil_outspread:spiral_wood",
     "nihil_outspread:stripped_spiral_wood",
-    "nihil_outspread:stripped_spiral_log"
+    "nihil_outspread:stripped_spiral_log",
+    "nihil_outspread:bloodbark_log",
+    "nihil_outspread:bloodbark_wood",
+    "nihil_outspread:stripped_bloodbark_wood",
+    "nihil_outspread:stripped_bloodbark_log"
   ]
 }

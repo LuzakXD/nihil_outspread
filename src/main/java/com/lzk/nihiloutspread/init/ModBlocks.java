@@ -53,6 +53,10 @@ public class ModBlocks {
         public static final DeferredBlock<PetalsBlock> NIHIL_PETALS;
         public static final DeferredBlock<Block> SPIRAL_PLANKS;
         public static final FamiliaMadeira SPIRAL_FAMILY;
+        public static final DeferredBlock<BloodbarkSaplingBlock> BLOODBARK_SAPLING;
+        public static final DeferredBlock<Block> BLOODBARK_PLANKS;
+        public static final FamiliaMadeira BLOODBARK_FAMILY;
+        public static final DeferredBlock<NihilBigBushesBlock> BLOODSPINE;
         public static final DeferredBlock<Block> NILIGHT;
         public static final FamiliaPedra NILIGHT_FAMILY;
         public static final DeferredBlock<Block> GRAPHITE;
@@ -211,6 +215,71 @@ public class ModBlocks {
                                                                 TipoVariante.DESCASCADO),
                                                 TipoMaterial.FOLHA,
                                                 Set.of()));
+
+                BLOODBARK_SAPLING = registrarBlocoItem("bloodbark_sapling", BloodbarkSaplingBlock::new);
+
+                BLOODBARK_PLANKS = registrarBlocoItem("bloodbark_planks",
+                                () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED)
+                                                .strength(2, 3).sound(ModBlockSetTypes.NYVERIN.soundType())) {
+                                        @Override
+                                        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos,
+                                                        Direction direction) {
+                                                return true;
+                                        }
+
+                                        @Override
+                                        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos,
+                                                        Direction direction) {
+                                                return 5;
+                                        }
+
+                                        @Override
+                                        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos,
+                                                        Direction direction) {
+                                                return 20;
+                                        }
+                                });
+
+                BLOODBARK_FAMILY = new FamiliaMadeira(
+                                BLOCKS,
+                                ModItems.ITEMS,
+                                BLOODBARK_PLANKS,
+                                ModBlockSetTypes.NYVERIN,
+                                "_planks",
+                                BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(1, 4)
+                                                .sound(ModBlockSetTypes.NYVERIN.soundType()),
+                                Map.of(
+                                                TipoMaterial.BASE,
+                                                Set.of(
+                                                                TipoVariante.ESCADA,
+                                                                TipoVariante.LAJE,
+                                                                TipoVariante.CERCA,
+                                                                TipoVariante.PORTAO,
+                                                                TipoVariante.BOTAO,
+                                                                TipoVariante.PORTA,
+                                                                TipoVariante.ALCAPAO,
+                                                                TipoVariante.PLACAPRESSAO),
+                                                TipoMaterial.TRONCO,
+                                                Set.of(
+                                                                TipoVariante.DESCASCADO),
+                                                TipoMaterial.MADEIRA,
+                                                Set.of(
+                                                                TipoVariante.DESCASCADO),
+                                                TipoMaterial.FOLHA,
+                                                Set.of()));
+
+                BLOODSPINE = registrarBlocoItem(
+                                "bloodspine",
+                                () -> new NihilBigBushesBlock(
+                                                BlockBehaviour.Properties.of()
+                                                                .mapColor(MapColor.COLOR_RED)
+                                                                .replaceable()
+                                                                .noCollission()
+                                                                .instabreak()
+                                                                .sound(SoundType.GRASS)
+                                                                .offsetType(OffsetType.XZ)
+                                                                .ignitedByLava()
+                                                                .pushReaction(PushReaction.DESTROY)));
 
                 NILIGHT = registrarBlocoItem("nilight",
                                 () -> new NilightBlock(BlockBehaviour.Properties.of()

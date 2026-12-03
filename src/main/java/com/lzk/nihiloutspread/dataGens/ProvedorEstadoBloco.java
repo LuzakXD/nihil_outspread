@@ -81,6 +81,12 @@ public class ProvedorEstadoBloco extends BlockStateProvider {
 
         gerarModelosDaFamilia(ModBlocks.SPIRAL_FAMILY, true, "nihil");
 
+        plantaSimples(ModBlocks.BLOODBARK_SAPLING, "bloodbark_sapling", "nihil");
+
+        gerarModelosDaFamilia(ModBlocks.BLOODBARK_FAMILY, true, "nihil");
+
+        plantaGrandeSimples(ModBlocks.BLOODSPINE, "bloodspine", "nihil");
+
         itemModels().withExistingParent(ModItems.MURKLET_SPAWN_EGG.getId().getPath(),
                 mcLoc("item/template_spawn_egg"));
 
@@ -124,6 +130,23 @@ public class ProvedorEstadoBloco extends BlockStateProvider {
                 mcLoc("item/generated"),
                 "layer0",
                 textura(Textura, categoria));
+    }
+
+    private void plantaGrandeSimples(DeferredBlock<? extends Block> bloco, String Textura, String categoria) {
+
+        ModelFile modeloBloco = models()
+                .withExistingParent(bloco.getId().getPath(), modLoc("block/big_cross"))
+                .texture("cross", textura(
+                        Textura, categoria))
+                .renderType("cutout");
+
+        simpleBlock(bloco.get(), modeloBloco);
+
+        itemModels().singleTexture(
+                bloco.getId().getPath(),
+                mcLoc("item/generated"),
+                "layer0",
+                texturaItem(Textura));
     }
 
     private ResourceLocation textura(String nome, String categoria) {

@@ -57,6 +57,10 @@ public class ProvedorLinguaPTBR extends LanguageProvider {
 
         traduzirFamilia(ModBlocks.SPIRAL_FAMILY, "Espiral", Genero.NEUTRO, true);
 
+        addBlock(ModBlocks.BLOODBARK_SAPLING, "Muda de Casca-Sanguínea");
+        traduzirFamilia(ModBlocks.BLOODBARK_FAMILY, "Casca-Sanguínea", Genero.NEUTRO, true);
+        addBlock(ModBlocks.BLOODSPINE, "Espinha-Sanguínea");
+
         add(ModBlocks.XOR_GATE.get(), "Porta de Redstone XOR");
         add(ModBlocks.OR_GATE.get(), "Porta de Redstone OR");
         add(ModBlocks.AND_GATE.get(), "Porta de Redstone AND");

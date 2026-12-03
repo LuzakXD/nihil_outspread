@@ -41,6 +41,11 @@ public class ModCreativeTabs {
                                                         output.accept(item);
                                                 }
 
+                                                for (Item item : ModBlocks.BLOODBARK_FAMILY
+                                                                .devolverItens(TipoFamilia.MADEIRA, true)) {
+                                                        output.accept(item);
+                                                }
+
                                                 for (Item item : ModBlocks.NILIGHT_FAMILY
                                                                 .devolverItens(TipoFamilia.PEDRA, true)) {
                                                         output.accept(item);

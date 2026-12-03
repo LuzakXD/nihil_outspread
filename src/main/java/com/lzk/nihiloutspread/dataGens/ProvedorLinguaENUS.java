@@ -58,6 +58,12 @@ public class ProvedorLinguaENUS extends LanguageProvider {
 
         traduzirFamilia(ModBlocks.SPIRAL_FAMILY, "Spiral", true);
 
+        addBlock(ModBlocks.BLOODBARK_SAPLING, "Bloodbark Sapling");
+
+        traduzirFamilia(ModBlocks.BLOODBARK_FAMILY, "Bloodbark", true);
+
+        addBlock(ModBlocks.BLOODSPINE, "Bloodspine");
+
         addBlock(ModBlocks.XOR_GATE, "XOR Redstone Gate");
         addBlock(ModBlocks.OR_GATE, "OR Redstone Gate");
         addBlock(ModBlocks.AND_GATE, "AND Redstone Gate");

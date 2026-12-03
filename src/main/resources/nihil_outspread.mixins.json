@@ -2,7 +2,10 @@
   "required": true,
   "package": "com.lzk.nihiloutspread.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [],
+  "mixins": [
+    "BlockStatePropertiesMixin",
+    "LeavesBlockMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },
