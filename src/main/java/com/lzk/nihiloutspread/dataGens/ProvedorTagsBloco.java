@@ -128,6 +128,10 @@ public class ProvedorTagsBloco extends BlockTagsProvider {
 
         tag(BlockTags.CLIMBABLE).add(ModBlocks.SWIRLING_VINES_PLANT.get());
         tag(BlockTags.CLIMBABLE).add(ModBlocks.SWIRLING_VINES.get());
+
+        tag(ModTags.Blocks.FLORAL_REPLACEABLES).add(
+                ModBlocks.ABYSSAL_MOSS_BLOCK.get(),
+                ModBlocks.ABYSSAL_FLORAL_MOSS_BLOCK.get());
     }
 
     private static TagKey<Block> botaoTag = BlockTags.STONE_BUTTONS;

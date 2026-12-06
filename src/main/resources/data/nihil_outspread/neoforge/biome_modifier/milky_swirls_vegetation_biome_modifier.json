@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "nihil_outspread:abyssal_field_of_milky_swirl",
+  "features": "nihil_outspread:milky_swirls_vegetation",
+  "step": "vegetal_decoration"
+}

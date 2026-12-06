@@ -1,0 +1,90 @@
+{
+  "type": "minecraft:vegetation_patch",
+  "config": {
+    "surface": "floor",
+    "xz_radius": {
+      "type": "uniform",
+      "min_inclusive": 4,
+      "max_inclusive": 7
+    },
+    "vertical_range": 2,
+    "vegetation_feature": {
+      "feature": {
+        "type": "minecraft:random_patch",
+        "config": {
+          "tries": 48,
+          "xz_spread": 8,
+          "y_spread": 4,
+          "feature": {
+            "feature": {
+              "type": "minecraft:simple_block",
+              "config": {
+                "to_place": {
+                  "type": "minecraft:weighted_state_provider",
+                  "entries": [
+                    {
+                      "data": {
+                        "Name": "nihil_outspread:milky_swirl"
+                      },
+                      "weight": 1
+                    },
+                    {
+                      "data": {
+                        "Name": "nihil_outspread:small_milky_swirl"
+                      },
+                      "weight": 2
+                    },
+                    {
+                      "data": {
+                        "Name": "nihil_outspread:small_milky_swirl"
+                      },
+                      "weight": 4
+                    }
+                  ]
+                }
+              }
+            },
+            "placement": [
+              {
+                "type": "minecraft:block_predicate_filter",
+                "predicate": {
+                  "type": "minecraft:all_of",
+                  "predicates": [
+                    {
+                      "type": "minecraft:matching_blocks",
+                      "blocks": "minecraft:air"
+                    },
+                    {
+                      "type": "minecraft:matching_blocks",
+                      "blocks": [
+                        "nihil_outspread:abyssal_moss_block",
+                        "nihil_outspread:abyssal_floral_moss_block"
+                      ],
+                      "offset": [
+                        0,
+                        -1,
+                        0
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "placement": []
+    },
+    "vegetation_chance": 0.05,
+    "ground_state": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "nihil_outspread:abyssal_floral_moss_block"
+      }
+    },
+    "replaceable": "#nihil_outspread:floral_replaceables",
+    "depth": 1,
+    "extra_bottom_block_chance": 0.8,
+    "extra_edge_column_chance": 0.7
+  }
+}

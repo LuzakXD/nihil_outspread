@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "nihil_outspread:abyssal_depths",
+  "features": "nihil_outspread:abyssal_depths_floral_vegetation",
+  "step": "vegetal_decoration"
+}

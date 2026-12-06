@@ -62,5 +62,10 @@ public class ModTags {
                                 ResourceLocation.fromNamespaceAndPath(NihilOutspread.MODID,
                                                 "abyssal_flowers"));
 
+                public static final TagKey<Block> FLORAL_REPLACEABLES = TagKey.create(
+                                Registries.BLOCK,
+                                ResourceLocation.fromNamespaceAndPath(NihilOutspread.MODID,
+                                                "floral_replaceables"));
+
         }
 }
