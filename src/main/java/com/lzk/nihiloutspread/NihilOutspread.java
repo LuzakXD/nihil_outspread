@@ -95,7 +95,10 @@ public class NihilOutspread {
         ExistingFileHelper helper = event.getExistingFileHelper();
 
         generator.addProvider(event.includeClient(), new ProvedorEstadoBloco(output, helper));
-        generator.addProvider(event.includeServer(), new ProvedorTagsBloco(output, event.getLookupProvider(), helper));
+        generator.addProvider(event.includeServer(),
+                new ProvedorTags().new Blocos(output, event.getLookupProvider(), helper));
+        generator.addProvider(event.includeServer(),
+                new ProvedorTags().new Biomas(output, event.getLookupProvider(), helper));
         generator.addProvider(event.includeServer(), new ProvedorReceitas(output, event.getLookupProvider()));
         generator.addProvider(
                 event.includeServer(),

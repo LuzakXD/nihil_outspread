@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "part=bottom": {
+      "model": "nihil_outspread:block/twig_flower_bottom"
+    },
+    "part=middle": {
+      "model": "nihil_outspread:block/twig_flower_middle"
+    },
+    "part=top": {
+      "model": "nihil_outspread:block/twig_flower_top"
+    }
+  }
+}

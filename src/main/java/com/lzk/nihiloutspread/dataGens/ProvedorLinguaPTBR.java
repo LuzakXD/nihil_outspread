@@ -34,6 +34,8 @@ public class ProvedorLinguaPTBR extends LanguageProvider {
         addBlock(ModBlocks.NIHIL_SPROUT, "Broto Nihil");
         addBlock(ModBlocks.DREAD_SPROUT, "Broto Terrível");
 
+        addBlock(ModBlocks.TWIG_FLOWER, "Mirassol");
+
         addBlock(ModBlocks.VELVET_SAND, "Areia de Veludo");
 
         addBlock(ModBlocks.ABYSSAL_MOSS_BLOCK, "Bloco de Musgo Abissal");

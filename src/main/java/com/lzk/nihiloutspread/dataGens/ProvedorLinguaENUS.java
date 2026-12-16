@@ -34,6 +34,8 @@ public class ProvedorLinguaENUS extends LanguageProvider {
         addBlock(ModBlocks.NIHIL_SPROUT, "Nihil Sprout");
         addBlock(ModBlocks.DREAD_SPROUT, "Dread Sprout");
 
+        addBlock(ModBlocks.TWIG_FLOWER, "Twig Flower");
+
         addBlock(ModBlocks.VELVET_SAND, "Velvet Sand");
 
         addBlock(ModBlocks.ABYSSAL_MOSS_BLOCK, "Abyssal Moss Block");

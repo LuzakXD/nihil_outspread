@@ -5,6 +5,7 @@ import com.lzk.nihiloutspread.NihilOutspread;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 
 public class ModTags {
@@ -67,5 +68,18 @@ public class ModTags {
                                 ResourceLocation.fromNamespaceAndPath(NihilOutspread.MODID,
                                                 "floral_replaceables"));
 
+        }
+
+        public static class Biomes {
+
+                public static final TagKey<Biome> IS_NIHIL = TagKey.create(
+                                Registries.BIOME,
+                                ResourceLocation.fromNamespaceAndPath(NihilOutspread.MODID,
+                                                "is_nihil"));
+
+                public static final TagKey<Biome> IS_ABYSS = TagKey.create(
+                                Registries.BIOME,
+                                ResourceLocation.fromNamespaceAndPath(NihilOutspread.MODID,
+                                                "is_abyss"));
         }
 }

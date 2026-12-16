@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "nihil_outspread:abyssal_barrens",
+      "required": false
+    },
+    {
+      "id": "nihil_outspread:abyssal_depths",
+      "required": false
+    },
+    {
+      "id": "nihil_outspread:abyssal_field_of_milky_swirl",
+      "required": false
+    },
+    {
+      "id": "nihil_outspread:abyssal_nyverin_woods",
+      "required": false
+    },
+    {
+      "id": "nihil_outspread:abyssal_snowy_depths",
+      "required": false
+    },
+    {
+      "id": "nihil_outspread:abyssal_velvet_barrens",
+      "required": false
+    },
+    {
+      "id": "nihil_outspread:abyssal_velvet_desert",
+      "required": false
+    },
+    {
+      "id": "nihil_outspread:abyssal_velvet_oasis",
+      "required": false
+    }
+  ]
+}

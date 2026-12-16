@@ -8,6 +8,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 
 import com.lzk.nihiloutspread.init.ModBlocks;
+import com.lzk.nihiloutspread.init.ModTags;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -74,7 +76,7 @@ public class AbyssalMossyStoneBlock extends AbyssalStoneBlock {
 		BlockPos exposedPos = facing == Direction.UP ? pos.above() : pos.below();
 		BlockState exposedState = level.getBlockState(exposedPos);
 
-		if (exposedState.isSolidRender(level, exposedPos)) {
+		if (exposedState.isSolidRender(level, exposedPos) && !exposedState.is(ModTags.Blocks.MOSSY_BLOCKS)) {
 			level.setBlockAndUpdate(pos, ModBlocks.ABYSSAL_STONE.get().defaultBlockState());
 			return;
 		}

@@ -110,6 +110,7 @@ public class ProvedorEstadoBloco extends BlockStateProvider {
         plantaSimples(ModBlocks.SWIRLING_VINES_PLANT, "swirling_vines_plant", "abyss");
         plantaSimples(ModBlocks.SWIRLING_VINES, "swirling_vines", "abyss");
 
+        plantaTriplaSimples(ModBlocks.TWIG_FLOWER, "twig_flower", "nihil");
     }
 
     private void blocoSimples(DeferredBlock<? extends Block> bloco, String Textura, String categoria) {
@@ -189,6 +190,34 @@ public class ProvedorEstadoBloco extends BlockStateProvider {
                 mcLoc("item/generated"),
                 "layer0",
                 textura(Textura, categoria));
+    }
+
+    private void plantaTriplaSimples(DeferredBlock<? extends Block> bloco, String texturaBase, String categoria) {
+        String basePath = bloco.getId().getPath();
+
+        ModelFile bottom = models()
+                .cross(basePath + "_bottom", textura(texturaBase + "_bottom", categoria))
+                .renderType("cutout");
+        ModelFile middle = models()
+                .cross(basePath + "_middle", textura(texturaBase + "_middle", categoria))
+                .renderType("cutout");
+
+        ModelFile top = models().getExistingFile(modLoc("block/" + basePath + "_top"));
+
+        getVariantBuilder(bloco.get()).forAllStates(state -> {
+            ModelFile escolhido = switch (state.getValue(TriplePlantBlock.PART)) {
+                case BOTTOM -> bottom;
+                case MIDDLE -> middle;
+                case TOP -> top;
+            };
+            return ConfiguredModel.builder().modelFile(escolhido).build();
+        });
+
+        itemModels().singleTexture(
+                basePath,
+                mcLoc("item/generated"),
+                "layer0",
+                textura(texturaBase + "_front", categoria));
     }
 
     private ResourceLocation textura(String nome, String categoria) {

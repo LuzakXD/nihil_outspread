@@ -1,0 +1,11 @@
+{
+    "type": "neoforge:add_features",
+    "biomes": "#nihil_outspread:is_nihil",
+    "features": [
+        "nihil_outspread:ore_graphite_lower",
+        "nihil_outspread:ore_graphite_upper",
+        "nihil_outspread:ore_sodalite_lower",
+        "nihil_outspread:ore_sodalite_upper"
+    ],
+    "step": "underground_ores"
+}

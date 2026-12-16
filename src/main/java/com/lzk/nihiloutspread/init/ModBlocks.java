@@ -52,6 +52,7 @@ public class ModBlocks {
         public static final DeferredBlock<NihilSroutsBlock> NIHIL_SPROUT;
         public static final DeferredBlock<NihilSroutsBlock> DREAD_SPROUT;
         public static final DeferredBlock<PetalsBlock> NIHIL_PETALS;
+        public static final DeferredBlock<TriplePlantBlock> TWIG_FLOWER;
         public static final DeferredBlock<Block> SPIRAL_PLANKS;
         public static final FamiliaMadeira SPIRAL_FAMILY;
         public static final DeferredBlock<BloodbarkSaplingBlock> BLOODBARK_SAPLING;
@@ -167,6 +168,17 @@ public class ModBlocks {
                                                                 .instabreak()
                                                                 .sound(SoundType.GRASS)
                                                                 .ignitedByLava()
+                                                                .pushReaction(PushReaction.DESTROY)));
+
+                TWIG_FLOWER = registrarBlocoItem("twig_flower",
+                                () -> new TriplePlantBlock(
+                                                BlockBehaviour.Properties.of()
+                                                                .mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)
+                                                                .sound(SoundType.GRASS)
+                                                                .instabreak()
+                                                                .noCollission()
+                                                                .replaceable()
+                                                                .offsetType(BlockBehaviour.OffsetType.XZ)
                                                                 .pushReaction(PushReaction.DESTROY)));
 
                 SPIRAL_PLANKS = registrarBlocoItem("spiral_planks",

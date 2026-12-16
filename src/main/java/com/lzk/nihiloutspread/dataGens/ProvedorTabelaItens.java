@@ -3,6 +3,8 @@ package com.lzk.nihiloutspread.dataGens;
 import java.util.Collections;
 
 import com.lzk.nihiloutspread.blockGens.*;
+import com.lzk.nihiloutspread.blocks.TriplePlantBlock;
+import com.lzk.nihiloutspread.blocks.e.TriplePlantPart;
 import com.lzk.nihiloutspread.init.ModBlocks;
 import com.lzk.nihiloutspread.init.ModItems;
 
@@ -49,6 +51,12 @@ public class ProvedorTabelaItens extends BlockLootSubProvider {
         dropWhenSilkTouch(ModBlocks.NIHIL_BUSH.get());
         dropWhenSilkTouch(ModBlocks.NIHIL_SPROUT.get());
         dropWhenSilkTouch(ModBlocks.DREAD_SPROUT.get());
+
+        add(ModBlocks.TWIG_FLOWER.get(),
+                createSinglePropConditionTable(
+                        ModBlocks.TWIG_FLOWER.get(),
+                        TriplePlantBlock.PART,
+                        TriplePlantPart.BOTTOM));
 
         add(ModBlocks.NIHIL_PETALS.get(), createPetalsDrops(ModBlocks.NIHIL_PETALS.get()));
 

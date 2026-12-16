@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "nihil_outspread:bloodbark_forest",
+      "required": false
+    },
+    {
+      "id": "nihil_outspread:nothingness",
+      "required": false
+    },
+    {
+      "id": "nihil_outspread:velvet_desert",
+      "required": false
+    },
+    {
+      "id": "nihil_outspread:where_the_sun_died",
+      "required": false
+    },
+    {
+      "id": "nihil_outspread:snowy_lands",
+      "required": false
+    }
+  ]
+}
