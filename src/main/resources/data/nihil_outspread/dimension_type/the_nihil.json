@@ -6,7 +6,7 @@
   "bed_works": true,
   "has_raids": false,
   "has_skylight": true,
-  "has_ceiling": false,
+  "has_ceiling": true,
   "coordinate_scale": 16,
   "ambient_light": 2,
   "infiniburn": "#minecraft:infiniburn_overworld",
