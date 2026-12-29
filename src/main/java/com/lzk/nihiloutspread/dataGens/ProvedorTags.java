@@ -136,6 +136,8 @@ public class ProvedorTags {
             tag(ModTags.Blocks.FLORAL_REPLACEABLES).add(
                     ModBlocks.ABYSSAL_MOSS_BLOCK.get(),
                     ModBlocks.ABYSSAL_FLORAL_MOSS_BLOCK.get());
+
+            tag(BlockTags.DIRT).add(ModBlocks.ABYSSAL_MOSS_BLOCK.get());
         }
 
         private void tagVariantes(FamiliaAbstrata familia) {

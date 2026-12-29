@@ -1,0 +1,48 @@
+{
+    "type": "minecraft:tree",
+    "config": {
+        "decorators": [],
+        "dirt_provider": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+                "Name": "nihil_outspread:abyssal_moss_block"
+            }
+        },
+        "foliage_placer": {
+            "type": "minecraft:acacia_foliage_placer",
+            "offset": 0,
+            "radius": 3
+        },
+        "foliage_provider": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+                "Name": "minecraft:red_mushroom_block",
+                "Properties": {}
+            }
+        },
+        "force_dirt": false,
+        "ignore_vines": true,
+        "minimum_size": {
+            "type": "minecraft:two_layers_feature_size",
+            "limit": 2,
+            "lower_size": 0,
+            "upper_size": 2
+        },
+        "trunk_placer": {
+            "type": "minecraft:forking_trunk_placer",
+            "base_height": 4,
+            "height_rand_a": 4,
+            "height_rand_b": 8
+        },
+        "trunk_provider": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+                "Name": "minecraft:mushroom_stem",
+                "Properties": {
+                    "down": "false",
+                    "up": "false"
+                }
+            }
+        }
+    }
+}

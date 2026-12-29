@@ -95,7 +95,7 @@
             ],
             "humidity": [
               -0.75,
-              -0.25
+              0.0
             ],
             "continentalness": [
               -2,
@@ -118,7 +118,7 @@
           "parameters": {
             "temperature": [
               -1,
-              -0.75
+              -0.5
             ],
             "humidity": [
               -1,
@@ -183,6 +183,30 @@
               -0.5
             ],
             "offset": 0
+          }
+        },
+        {
+          "biome": "nihil_outspread:abyssal_mushroom_fields",
+          "parameters": {
+            "temperature": [
+              -0.15,
+              0.15
+            ],
+            "humidity": [
+              0,
+              1
+            ],
+            "continentalness": 0,
+            "weirdness": [
+              -1.5,
+              1
+            ],
+            "erosion": 0,
+            "depth": [
+              -1.6,
+              -0.5
+            ],
+            "offset": 0.01
           }
         },
         {
@@ -288,7 +312,7 @@
               -1,
               -0.5
             ],
-            "humidity": 0.1,
+            "humidity": 0.2,
             "continentalness": 0,
             "weirdness": [
               -1.5,
@@ -299,7 +323,7 @@
               -1,
               -0.5
             ],
-            "offset": 0
+            "offset": 0.2
           }
         }
       ]
@@ -688,6 +712,112 @@
                     "type": "minecraft:biome",
                     "biome_is": [
                       "nihil_outspread:abyssal_depths"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 1,
+                      "surface_type": "ceiling",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:abyssal_mossy_stone",
+                        "Properties": {
+                          "vertical_direction": "down"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_mushroom_fields"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 0,
+                      "surface_type": "floor",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:abyssal_moss_block"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_mushroom_fields"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 1,
+                      "surface_type": "floor",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:abyssal_mossy_stone",
+                        "Properties": {
+                          "vertical_direction": "up"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_mushroom_fields"
+                    ]
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:stone_depth",
+                      "offset": 0,
+                      "surface_type": "ceiling",
+                      "add_surface_depth": false,
+                      "secondary_depth_range": 0
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "nihil_outspread:abyssal_moss_block"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:biome",
+                    "biome_is": [
+                      "nihil_outspread:abyssal_mushroom_fields"
                     ]
                   },
                   "then_run": {

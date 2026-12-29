@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "nihil_outspread:abyssal_mushroom_fields",
+  "features": [
+    "nihil_outspread:abyssal_depths_mushroom_vegetation",
+    "nihil_outspread:brown_mushroom_abyssal",
+    "nihil_outspread:red_mushroom_abyssal"
+  ],
+  "step": "vegetal_decoration"
+}
